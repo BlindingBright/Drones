@@ -1,0 +1,23 @@
+#$ TITLE: BetaFlight 3D Edition: 3D behaviour settings (v0.3.3 defaults)
+#$ FIRMWARE_VERSION: 2026.6
+#$ CATEGORY: OTHER
+#$ STATUS: EXPERIMENTAL
+#$ KEYWORDS: 3d, bf3d, betaflight 3d edition, i-term, iterm, reversible, zoefpv
+#$ AUTHOR: ZoeFPV
+#$ HIDDEN: true
+#$ DESCRIPTION: The BetaFlight 3D Edition v0.3.3 3D settings, written out. They are the firmware defaults, so this only restores them if you changed them.
+#$ DESCRIPTION: Needs BetaFlight 3D Edition firmware: stock Betaflight has no 3d_iterm_* settings and will report errors.
+
+set 3d_iterm_mode = PER_DIRECTION
+set 3d_iterm_axes = ALL
+set 3d_iterm_release = RPM
+set 3d_iterm_load = FLIP
+set 3d_iterm_rpm_pct = 40
+set 3d_iterm_min_ms = 50
+set 3d_iterm_max_ms = 400
+set 3d_iterm_learn_hz_x10 = 5
+set 3d_iterm_learn_thr = 50
+set 3d_anti_gravity = GATED
+set 3d_ag_approach_pct = 15
+set 3d_dyn_idle = ON
+set debug_mode = 3D_ITERM

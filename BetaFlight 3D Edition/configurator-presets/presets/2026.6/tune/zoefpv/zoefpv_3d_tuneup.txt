@@ -1,0 +1,202 @@
+#$ TITLE: ZoeFPV 3D tuneup (stock Betaflight 2026.6, simplified tuning)
+#$ FIRMWARE_VERSION: 2026.6
+#$ CATEGORY: TUNE
+#$ STATUS: EXPERIMENTAL
+#$ KEYWORDS: rates, freestyle, juicy, sbang, zoeFPV, zoe, 3d, upside down, reversible, sugarK, sliders
+#$ AUTHOR: ZoeFPV
+
+#$ PARSER: MARKED
+
+#$ DESCRIPTION: ZoeFPV 3D setup and tune for stock Betaflight 2026.6: the 4.5 preset, moved to the 2026.6 setting names.
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: Sets up 3D (stick centre = motors stopped, bidirectional DShot and RPM filtering) and applies a simplified-tuning based tune for 4S, 5S and 6S, chosen automatically by cell count. The PID profiles are for a Unicorn-type 5 inch, 2208-1950kv on 4S (also tried on 2207-2450kv); 5S and 6S are starting points. Airmode is on and should stay on. There is a 'Remove 3D setup' option.
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: **Stock Betaflight limits in 3D:** it skips dynamic idle and battery sag compensation in 3D mode, so neither is offered here, and its I-term is reset for 250 ms at every motor reversal. For the 3D-specific fixes (per-direction I-term memory, 3D dynamic idle, gated anti-gravity, safer failsafe) use the BetaFlight 3D Edition presets in this folder with the BetaFlight 3D Edition firmware.
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: This 2026.6 version has not been flown on stock 2026.6; the values are the ones from the 4.5 preset. Please report how it flies.
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: Special thanks to Aeon, Allie aka KittFPV, and Devin Davis
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: [YouTube](https://www.youtube.com/@ZoeFPV)
+#$ DESCRIPTION:
+#$ DESCRIPTION: [Instagram](https://www.instagram.com/zoefpv/)
+#$ DESCRIPTION:
+#$ DESCRIPTION: [Discord with 3D Pilots around to help](https://discord.com/invite/nRn9gU3)
+#$ DESCRIPTION: <br /><br />
+#$ DESCRIPTION: Co authored by sugarK
+#$ DESCRIPTION:
+#$ DESCRIPTION: Radio links:
+#$ DESCRIPTION: 1. Make sure your radio firmware is up to date using either EdgeTX or OpenTX
+#$ DESCRIPTION: 2. Make sure your **ADC Filter is OFF** in the hardware page
+#$ DESCRIPTION: 3. Go to the radio (RC_LINK) presets and apply the correct setup for your system and link speed, some links available in the preset below.
+
+#$ WARNING: YOU WILL NEED TO HAVE ENABLED BIDIRECTIONAL (3D) MODE ON YOUR ESCS (BLUEJAY / AM32 / BLHELI_S BIDIRECTIONAL) BEFORE USING THIS PRESET. NOT CONFIGURING YOUR ESC BEFORE TESTING COULD BE DANGEROUS IF THE MACHINE HAS PROPS ON. ALWAYS TEST AND VERIFY MOTOR SPIN DIRECTIONS AND YOUR SWITCHES/MODES WHILE THE PROPELLERS ARE OFF!
+#$ INCLUDE: presets/2026.6/tune/defaults.txt
+#$ INCLUDE: presets/2026.6/filters/defaults.txt
+
+#$ OPTION_GROUP BEGIN: 3D options
+
+    #$ OPTION BEGIN (CHECKED): 3D setup
+        feature 3D
+        set 3d_deadband_low = 1496
+        set 3d_deadband_high = 1504
+        set 3d_neutral = 1500
+        set 3d_deadband_throttle = 3
+        set deadband = 3
+        set yaw_deadband = 3
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): Stick endpoints for full reverse (min_check 1005, max_check 1995)
+        set min_check = 1005
+        set max_check = 1995
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Remove 3D setup
+        #$ INCLUDE: presets/2026.6/other/reset_3d.txt
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+# -- Gyro lowpass filters --
+set simplified_gyro_filter_multiplier = 110
+
+# -- Gyro Dynamic Notches --
+set dyn_notch_count = 1
+set dyn_notch_max_hz = 450
+
+# -- Dterm filtering --
+set simplified_dterm_filter_multiplier = 90
+simplified_tuning apply
+
+# -- RPM filtering --
+set rpm_filter_fade_range_hz = 100
+set rpm_filter_harmonics = 2
+
+# -- Misc --
+set anti_gravity_gain = 100
+set tpa_breakpoint = 1500
+
+# -- PIDsum limits --
+set pidsum_limit = 1000
+set pidsum_limit_yaw = 1000
+
+#$ OPTION_GROUP BEGIN: Dshot and Bidirectional RPM
+
+    #$ OPTION BEGIN (CHECKED): Bidirectional RPM
+        set dshot_bidir = ON
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): Dshot600
+        set motor_pwm_protocol = DSHOT600
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Dshot300
+        set motor_pwm_protocol = DSHOT300
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+#$ OPTION BEGIN (CHECKED): Arm at any angle
+    set small_angle = 180
+#$ OPTION END
+
+#$ OPTION_GROUP BEGIN: 4s tune
+
+    #$ OPTION BEGIN (CHECKED): set to profile 1
+        profile 0
+        set profile_name = 4s
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): auto set 4s tune
+        set auto_profile_cell_count = 4
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): 4s tune
+        set thrust_linear = 30
+        set simplified_pids_mode = RP
+        set simplified_master_multiplier = 160
+        set simplified_i_gain = 75
+        set simplified_d_max_gain = 0
+        set simplified_feedforward_gain = 75
+        simplified_tuning apply
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: 5s tune
+
+    #$ OPTION BEGIN (CHECKED): set to profile 2
+        profile 1
+        set profile_name = 5s
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): auto set 5s tune
+        set auto_profile_cell_count = 5
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): 5s tune
+        set thrust_linear = 30
+        set simplified_pids_mode = RP
+        set simplified_master_multiplier = 145
+        set simplified_i_gain = 85
+        set simplified_d_gain = 90
+        set simplified_d_max_gain = 80
+        set simplified_feedforward_gain = 80
+        simplified_tuning apply
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: 6s tune
+
+    #$ OPTION BEGIN (CHECKED): set to profile 3
+        profile 2
+        set profile_name = 6s
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): auto set 6s tune
+        set auto_profile_cell_count = 6
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): 6s tune
+        set thrust_linear = 15
+        set simplified_pids_mode = RP
+        set simplified_master_multiplier = 110
+        set simplified_i_gain = 110
+        set simplified_d_gain = 95
+        set simplified_d_max_gain = 65
+        set simplified_feedforward_gain = 110
+        set simplified_dterm_filter_multiplier = 110
+        simplified_tuning apply
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: Some popular RC Links
+
+    #$ OPTION BEGIN (UNCHECKED): Crossfire/ELRS 50hz
+        feature RX_SERIAL
+        set serialrx_provider = CRSF
+
+        #$ INCLUDE: presets/2026.6/rc_link/generic/50hz_freestyle.txt
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): Crossfire/ELRS (automatic, freestyle)
+        feature RX_SERIAL
+        set serialrx_provider = CRSF
+
+        #$ INCLUDE: presets/2026.6/rc_link/generic/auto_freestyle.txt
+    #$ OPTION END
+
+    #$ OPTION BEGIN (UNCHECKED): DJI SBUS fast
+        #$ INCLUDE: presets/2026.6/rc_link/dji/DJI_SBUS_Fast.txt
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+#$ OPTION_GROUP BEGIN: ZoeFPV 3D rate bomb
+    #$ OPTION BEGIN (UNCHECKED): Zoes rates
+        #$ INCLUDE: presets/2026.6/rates/ZoeFPV_3D_rates.txt
+    #$ OPTION END
+
+#$ OPTION_GROUP END

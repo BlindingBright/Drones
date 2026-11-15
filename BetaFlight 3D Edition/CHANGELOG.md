@@ -30,3 +30,8 @@ the existing settings structure, never reordered); across bases (4.5 to 2026.6) 
 | `3d-v0.3.2` | v0.3.2-test (2026.6.2) |
 | `3d-iterm-memory` | v0.3.1-test, the flown Betaflight 4.5.1 version |
 | `3d-v0.3`, `3d-iterm-v0.2`, `3d-iterm-memory-2026.6` | Older and intermediate versions |
+
+## After the v0.3.3 release
+
+- 2026-11-14: code audit of all 3D changes against the v0.3.3 logs found no flight-logic defects. One build fix on the `3d-v0.3.3` branch (not in the released hexes, which all build): targets without DShot telemetry failed to compile because of an unused parameter in the RPM-release code. The 90 released boards are unaffected.
+- 2026-11-14: Configurator presets (Presets tab format) for the two tunes, an updated stock-2026.6 version of the old ZoeFPV 4.5 preset, and the rates: [configurator-presets/](configurator-presets/README.md).

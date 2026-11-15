@@ -1,0 +1,145 @@
+#$ TITLE: BetaFlight 3D Edition: ZoeFPV 31mm 3D whoop tune (Lil Horny)
+#$ FIRMWARE_VERSION: 2026.6
+#$ CATEGORY: TUNE
+#$ STATUS: EXPERIMENTAL
+#$ KEYWORDS: 3d, bf3d, betaflight 3d edition, whoop, 31mm, 1s, 2s, lil horny, zoefpv, tbs lucid, upside down, reversible, dynamic idle
+#$ AUTHOR: ZoeFPV
+
+#$ PARSER: MARKED
+
+#$ DESCRIPTION: Complete 3D tune for a 1-2S 31 mm 3D whoop, from ZoeFPV's "Lil Horny": TBS Lucid AIO, 31 mm props, AM32 ESCs, 12-pole motors. The tune was flown on BetaFlight 3D Edition v0.3.1 (Betaflight 4.5.1), translated to the 2026.6 setting names, and since flown on v0.3.3 (pilot report: felt good; logs not analysed yet). Treat the first pack as a test: hover first.
+#$ DESCRIPTION:
+#$ DESCRIPTION: Written PID profile 0, named LilHorny. Does NOT change your board, ports, switches, motor order, motor_poles, pid_process_denom or rates.
+#$ DESCRIPTION:
+#$ DESCRIPTION: Set your own motor_poles first (12 for the usual 12-pole whoop motors): dynamic idle and the RPM filter compute rpm from it.
+#$ DESCRIPTION:
+#$ DESCRIPTION: **Needs the BetaFlight 3D Edition firmware** (BetaFlight 2026.6.2 with the 3D fixes: per-direction I-term memory, RPM release, 3D dynamic idle, gated anti-gravity). On stock Betaflight the 3D settings do not exist and applying this preset gives errors. Firmware and docs: https://github.com/BlindingBright/betaflight (branch 3d-v0.3.3)
+#$ DESCRIPTION:
+#$ DESCRIPTION: You also need 3D already working: ESCs in bidirectional (3D) mode, correct motor directions, bidirectional DShot (dshot_bidir ON, DSHOT600) with RPM telemetry. Back up your settings first (`diff all`).
+#$ DESCRIPTION:
+#$ DESCRIPTION: [YouTube](https://www.youtube.com/@ZoeFPV) | [Instagram](https://www.instagram.com/zoefpv/) | [Discord with 3D Pilots around to help](https://discord.com/invite/nRn9gU3)
+
+#$ WARNING: WARNING: YOU NEED BIDIRECTIONAL (3D) MODE ENABLED ON YOUR ESCS (AM32 OR BLUEJAY) BEFORE USING THIS PRESET. NOT CONFIGURING YOUR ESCS BEFORE TESTING IS DANGEROUS WITH PROPS ON. ALWAYS VERIFY MOTOR SPIN DIRECTIONS AND SWITCHES WITH THE PROPELLERS OFF!
+
+#$ OPTION_GROUP BEGIN: 3D options
+
+    #$ OPTION BEGIN (CHECKED): 3D setup
+        feature 3D
+        set 3d_deadband_low = 1496
+        set 3d_deadband_high = 1504
+        set 3d_neutral = 1500
+        set 3d_deadband_throttle = 3
+        set deadband = 3
+        set yaw_deadband = 3
+        set 3d_limit_low = 1000
+        set 3d_limit_high = 2000
+        set 3d_switched_mode = OFF
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): Stick endpoints for full reverse (min_check 1005, max_check 1995)
+        set min_check = 1005
+        set max_check = 1995
+    #$ OPTION END
+
+    #$ OPTION BEGIN (CHECKED): BetaFlight 3D Edition 3D behaviour (v0.3.3 defaults)
+        #$ INCLUDE: presets/2026.6/other/zoefpv/BF3D_3d_behaviour.txt
+    #$ OPTION END
+
+#$ OPTION_GROUP END
+
+# -- Betaflight 2026.6.2 settings the tune was flown with (written out so an old setup can't leak through) --
+set motor_idle = 150
+set rc_smoothing_auto_factor = 30
+set rc_smoothing_auto_factor_throttle = 30
+set simplified_gyro_filter = OFF
+set gyro_lpf1_type = PT1
+set gyro_lpf1_static_hz = 250
+set gyro_lpf1_dyn_min_hz = 300
+set gyro_lpf1_dyn_max_hz = 600
+set gyro_lpf2_type = PT1
+set gyro_lpf2_static_hz = 500
+set dyn_notch_count = 1
+set dyn_notch_q = 500
+set dyn_notch_min_hz = 100
+set dyn_notch_max_hz = 600
+set rpm_filter_harmonics = 3
+set rpm_filter_min_hz = 100
+set rpm_filter_fade_range_hz = 50
+set rpm_filter_q = 500
+set rpm_filter_weights = 100,100,100
+set acc_lpf_hz = 25
+
+# -- PID profile 0 --
+profile 0
+set profile_name = LilHorny
+# PIDs: roll 54 / 88 / 46 (D max 53, FF 132), pitch 53 / 95 / 50 (D max 55, FF 110), yaw 50 / 95 (FF 120)
+set p_roll = 54
+set i_roll = 88
+set d_roll = 46
+set d_max_roll = 53
+set f_roll = 132
+set p_pitch = 53
+set i_pitch = 95
+set d_pitch = 50
+set d_max_pitch = 55
+set f_pitch = 110
+set p_yaw = 50
+set i_yaw = 95
+set d_yaw = 0
+set f_yaw = 120
+set d_max_gain = 37
+set d_max_advance = 7
+set simplified_pids_mode = OFF
+set simplified_dterm_filter = OFF
+set dterm_lpf1_type = PT1
+set dterm_lpf1_static_hz = 75
+set dterm_lpf1_dyn_min_hz = 90
+set dterm_lpf1_dyn_max_hz = 180
+set dterm_lpf2_type = PT1
+set dterm_lpf2_static_hz = 180
+set iterm_rotation = OFF
+set iterm_relax = RP
+set iterm_relax_type = SETPOINT
+set iterm_relax_cutoff = 15
+set iterm_windup = 85
+set pidsum_limit = 500
+set pidsum_limit_yaw = 400
+set anti_gravity_gain = 80
+set anti_gravity_cutoff_hz = 5
+set anti_gravity_p_gain = 100
+set thrust_linear = 10
+set feedforward_averaging = OFF
+set feedforward_smooth_factor = 25
+set feedforward_jitter_factor = 7
+set feedforward_max_rate_limit = 90
+set feedforward_boost = 15
+set tpa_mode = D
+set tpa_rate = 35
+set tpa_breakpoint = 1550
+set tpa_low_rate = 20
+set throttle_boost = 5
+set throttle_boost_cutoff = 15
+set motor_output_limit = 100
+set vbat_sag_compensation = 0
+
+#$ OPTION BEGIN (CHECKED): Dynamic idle (5000 rpm)
+    # dynamic idle: keep the slowest motor above 5000 rpm (flown on the whoop)
+    set dyn_idle_p_gain = 50
+    set dyn_idle_i_gain = 50
+    set dyn_idle_d_gain = 50
+    set dyn_idle_min_rpm = 50
+    set dyn_idle_max_increase = 100
+    # keep the minimum below the rpm your slowest motor idles at with the stick centred; 0 turns it off
+#$ OPTION END
+
+#$ OPTION_GROUP BEGIN: ZoeFPV 3D rate bomb
+    #$ OPTION BEGIN (UNCHECKED): Zoes rates
+        #$ INCLUDE: presets/2026.6/rates/ZoeFPV_3D_rates.txt
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+#$ OPTION BEGIN (UNCHECKED): Blackbox like Zoe's logs (1/8 rate, fits whole packs on the Lucid's 8 MB flash)
+    set blackbox_sample_rate = 1/8
+    set blackbox_disable_acc = ON
+    set blackbox_disable_rssi = ON
+#$ OPTION END

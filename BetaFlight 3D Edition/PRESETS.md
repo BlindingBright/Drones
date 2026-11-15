@@ -12,6 +12,9 @@ preset for your quad, check the motors, fly.
 | PIDs P-I-D (roll / pitch / yaw) | 54-88-46 / 53-95-50 / 50-95 | 35-85-20 / 37-92-21 / 32-85 |
 | Flight status | Tune flown on BF3D v0.3.1 (Betaflight 4.5.1), translated to 2026.6, and since flown on v0.3.3 on the whoop (pilot: felt good; logs to follow). Fly your first pack carefully (hover first) | **Flown** on v0.3.3 over several packs with blackbox logs; the pilot reports it feels close to perfect |
 
+**In the Betaflight Configurator:** the same two tunes (plus an updated stock-Betaflight 2026.6 version of the old 4.5 ZoeFPV preset, and her rates) are also
+available in the Configurator's preset format with check-boxes: [configurator-presets/](configurator-presets/README.md).
+
 ## What a preset is, and why it is not a plain `diff all`
 
 A real `diff all` starts with `defaults` and your board name, and carries your ports, switches, motor order and sensor calibration.
