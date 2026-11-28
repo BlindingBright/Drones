@@ -60,6 +60,16 @@ On Arch-based Linux the serial port belongs to the `uucp` group. Run `sudo userm
 
 **iPad / iPhone:** iOS only accepts Xbox, PlayStation and MFi controllers as game controllers, so the Bluetooth build won't work on iOS. It works on Android, Windows, macOS and Linux.
 
+## Case
+
+[`case/elrs-dongle-sleeve.stl`](case/elrs-dongle-sleeve.stl) is a one-piece sleeve that slides over the dongle from the USB end. It fits both the C3 and the S3 SuperMini, with the EP2 on the back. The PCB rides in a slot with light crush ribs, the USB-C port stays exposed, and the far end is closed and rounded. The outer size is 20.9 × 12.4 × 24.2 mm.
+
+![sleeve](case/preview.png)
+
+- **Printing:** stand it on the open end, with no supports. Use 0.2 mm layers and 3 walls. PETG or PLA both work, and a light or translucent color lets the LED glow through the 1 mm front wall.
+- **Fitting:** slide it on with the chip side facing the thinner front wall and the EP2 toward the deeper back.
+- **Too tight or too loose?** Open [`case/elrs-dongle-sleeve.scad`](case/elrs-dongle-sleeve.scad) in OpenSCAD and change `side_clear`, `rib_depth` or `back_h` (EP2 height), then export a new STL. Set `lanyard = true` for a keyring hole.
+
 ## Receiver
 
 The EP2 must run ELRS 2.4GHz with the same major version and binding phrase as the radio, and output CRSF at the default 420000 baud. With no radio link it starts a Wi-Fi hotspot after about 60 s, and you can configure it from there.
