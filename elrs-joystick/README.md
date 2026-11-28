@@ -41,3 +41,7 @@ The board shows up as a standard USB gamepad, so no drivers are needed. In the s
 ## Receiver
 
 The EP2 must run ELRS 2.4GHz with the same major version and binding phrase as the radio, and output CRSF at the default 420000 baud. With no radio link it starts a Wi-Fi hotspot after about 60 s, and you can configure it from there.
+
+## License
+
+[GPL-3.0-or-later](LICENSE). You can use, change and share this firmware, including in dongles you sell, as long as you share the source of any changes under the same license.
