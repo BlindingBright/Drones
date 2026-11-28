@@ -77,6 +77,13 @@ Lil Horny/
 The full pass-by-pass story of the tune — what was changed, why, and what the logs showed — is in
 [`Tune/Logs and Analysis/TUNING_NOTES.md`](Lil%20Horny/Tune/Logs%20and%20Analysis/TUNING_NOTES.md).
 
+## ELRS USB Joystick (wireless sim dongle)
+
+**[elrs-joystick](elrs-joystick/)** is a DIY wireless simulator dongle. An ExpressLRS receiver (Happymodel EP2) is wired to an
+ESP32-S3 SuperMini, and the firmware turns the CRSF stream into a USB gamepad with 8 16-bit axes and 16 buttons.
+Your ELRS radio then flies simulators with no cable and no drivers. It takes 4 wires and about $25 in parts, and builds with PlatformIO.
+Wiring, channel mapping and flashing steps are in its [README](elrs-joystick/README.md).
+
 ## How to get the files
 
 **Download everything (easiest):** click the green **Code** button at the top of this page, then **Download ZIP**.
@@ -92,7 +99,7 @@ git clone https://github.com/BlindingBright/Drones.git
 ```bash
 git clone --filter=blob:none --sparse https://github.com/BlindingBright/Drones.git
 cd Drones
-git sparse-checkout set "BlueJay3D"   # or "BetaFlight 3D Edition" or "Lil Horny"
+git sparse-checkout set "BlueJay3D"   # or "BetaFlight 3D Edition", "Lil Horny" or "elrs-joystick"
 ```
 
 **Single files:** open the file on GitHub and click the download (↓) button at the top right of the file view.
