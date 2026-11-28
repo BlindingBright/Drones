@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 BlindingBright
+//
 // ELRS (CRSF) receiver -> USB HID gamepad
 // Target: ESP32-S3 SuperMini
 //
