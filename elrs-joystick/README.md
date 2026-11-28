@@ -1,33 +1,51 @@
-# ELRS USB Joystick (ESP32-S3 SuperMini + EP2)
+# ELRS Joystick (USB and Bluetooth sim dongles)
 
-Turns an ExpressLRS receiver into a USB gamepad, so an ELRS radio can fly simulators wirelessly.
+Turns an ExpressLRS receiver into a gamepad, so an ELRS radio can fly simulators wirelessly. There are two builds:
+
+| Build | Board | Connects by | Good for |
+|---|---|---|---|
+| `s3-usb` | ESP32-S3 SuperMini | USB | PC simulators (Liftoff, Velocidrone, Uncrashed, …) |
+| `c3-ble` | ESP32-C3 SuperMini | Bluetooth LE | Android tablets and phones (FPV Freerider, …), and PCs |
+
+Both use the same receiver (tested with a Happymodel EP2) and the same channel mapping.
 
 ## Wiring
 
-| EP2 | SuperMini |
-|-----|-----------|
-| 5V  | 5V        |
-| GND | GND       |
-| TX  | GPIO 13   |
-| RX  | GPIO 12 (optional) |
+| EP2 | S3 SuperMini (`s3-usb`) | C3 SuperMini (`c3-ble`) |
+|-----|-----------|-----------|
+| 5V  | 5V        | 5V        |
+| GND | GND       | GND       |
+| TX  | GPIO 13   | GPIO 3 or 4 |
+| RX  | GPIO 12 (optional) | the other of 3/4 (optional) |
+
+Only the receiver's TX wire carries stick data. The RX wire is optional. On the C3, GPIO 3 and 4 can go either way round, because the firmware finds the receiver on whichever pin it's on.
+
+The Bluetooth dongle still needs 5V on its USB-C port. A small power bank or any USB charger works, and so does the tablet's own USB port.
 
 ## Mapping
 
-- CH1–CH8 → axes X, Y, Z, Rx, Ry, Rz, Slider, Dial (16-bit)
+- CH1–CH8 → 8 axes, 16-bit
 - CH9–CH16 → buttons 1–8
-- CH5–CH8 → buttons 9–12 (also stay available as axes 5–8)
+- CH5–CH8 → buttons 9–12 (they also stay available as axes 5–8)
 - Link lost for 500 ms → all axes return to center
 
 ## LED
 
+**S3 (RGB LED):**
 - Red: no CRSF data from the receiver (not bound, or a wiring problem)
 - Green: link up
+
+**C3 (blue LED):**
+- Fast blink: waiting for Bluetooth. Pair "ELRS BLE Joystick" from the tablet's Bluetooth settings.
+- Slow blink: Bluetooth connected, no data from the receiver
+- Solid: Bluetooth connected and receiver link up
 
 ## Build and flash
 
 ```
-pio run -t upload
-pio device monitor   # prints link status once a second
+pio run -e s3-usb -t upload    # USB dongle
+pio run -e c3-ble -t upload    # Bluetooth dongle
+pio device monitor             # prints link status once a second
 ```
 
 If an upload fails, hold BOOT, plug the board in, release BOOT, and retry. After flashing from BOOT mode, unplug and replug the board so it starts the new firmware.
@@ -36,11 +54,19 @@ On Arch-based Linux the serial port belongs to the `uucp` group. Run `sudo userm
 
 ## Using it
 
-The board shows up as a standard USB gamepad, so no drivers are needed. In the simulator, map the axes to throttle, yaw, pitch and roll, then calibrate.
+- **USB:** the board shows up as a standard USB gamepad, so no drivers are needed.
+- **Bluetooth:** pair "ELRS BLE Joystick" in the tablet's Bluetooth settings. It reconnects by itself after that.
+- In the simulator, map the axes to throttle, yaw, pitch and roll, then calibrate.
+
+**iPad / iPhone:** iOS only accepts Xbox, PlayStation and MFi controllers as game controllers, so the Bluetooth build won't work on iOS. It works on Android, Windows, macOS and Linux.
 
 ## Receiver
 
 The EP2 must run ELRS 2.4GHz with the same major version and binding phrase as the radio, and output CRSF at the default 420000 baud. With no radio link it starts a Wi-Fi hotspot after about 60 s, and you can configure it from there.
+
+## Libraries
+
+The `c3-ble` build uses [ESP32-BLE-Gamepad](https://github.com/lemmingDev/ESP32-BLE-Gamepad) (MIT) and [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) (Apache-2.0). PlatformIO downloads them automatically.
 
 ## License
 

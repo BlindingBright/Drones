@@ -77,12 +77,12 @@ Lil Horny/
 The full pass-by-pass story of the tune — what was changed, why, and what the logs showed — is in
 [`Tune/Logs and Analysis/TUNING_NOTES.md`](Lil%20Horny/Tune/Logs%20and%20Analysis/TUNING_NOTES.md).
 
-## ELRS USB Joystick (wireless sim dongle)
+## ELRS Joystick (wireless sim dongles)
 
-**[elrs-joystick](elrs-joystick/)** is a DIY wireless simulator dongle. An ExpressLRS receiver (Happymodel EP2) is wired to an
-ESP32-S3 SuperMini, and the firmware turns the CRSF stream into a USB gamepad with 8 16-bit axes and 16 buttons.
-Your ELRS radio then flies simulators with no cable and no drivers. It takes 4 wires and about $25 in parts, and builds with PlatformIO.
-Wiring, channel mapping and flashing steps are in its [README](elrs-joystick/README.md).
+**[elrs-joystick](elrs-joystick/)** turns an ExpressLRS receiver (Happymodel EP2) into a gamepad, so your ELRS radio flies simulators with
+no cable and no drivers. There are two builds: an **ESP32-S3 SuperMini USB dongle** for PC sims, and an **ESP32-C3 SuperMini
+Bluetooth dongle** for Android tablets and phones (FPV Freerider and others). Both give 8 16-bit axes and 16 buttons,
+take 4 wires and cost about $25 in parts. Wiring, channel mapping and flashing steps are in its [README](elrs-joystick/README.md).
 
 ## How to get the files
 
