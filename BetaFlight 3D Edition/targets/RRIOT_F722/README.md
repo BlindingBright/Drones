@@ -3,7 +3,7 @@
 The Brave F7 is Rotor Riot's own flight controller, and it's in most of their Built & Tuned 5-inch quads (Tanq 2, Tanq 2
 Pro-Spec, CL2-AIR, Skyliner). The 3D Edition supports it with a **modernised target** for the Betaflight 2026.6.2 base:
 [2026.6/config.h](2026.6/config.h). The pre-built file is
-[firmware/RRIOT_F722](../../firmware/RRIOT_F722/BetaFlight3DEdition_v0.3.3-test_RRIOT_F722.hex) (v0.3.3-test, `fb947bea1`).
+[v0.3.3-test release](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_RRIOT_F722.hex) (v0.3.3-test, `fb947bea1`).
 
 | | |
 |---|---|
