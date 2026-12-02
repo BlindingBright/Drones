@@ -69,6 +69,10 @@ If you build for another board and fly it, please send the logs through the
 
 ## Targets not in the official config repo
 
+- **`RRIOT_F722`** (Rotor Riot Brave F7 / F7 V2), modernised for 2026.6. The official target is in the config repo but leaves
+  out the PIT MODE pin, calibration and port defaults. Copy [targets/RRIOT_F722/2026.6/config.h](targets/RRIOT_F722/2026.6/config.h)
+  over `src/config/configs/EASP/RRIOT_F722/config.h`, then `make CONFIG=RRIOT_F722`. What changed, and the retune notes for
+  Rotor Riot's quads: [targets/RRIOT_F722/README.md](targets/RRIOT_F722/README.md).
 - **`FRACSP8AIO`** (Fractal Engineering SP8), from Fractal's target definition (FractalEngineer/config, branch `SP8-AIO`):
   - v0.3.2, v0.3.3 / 2026.6: copy [targets/FRACSP8AIO/2026.6/config.h](targets/FRACSP8AIO/2026.6/config.h) (unchanged) to
     `src/config/configs/FRAC/FRACSP8AIO/config.h`, then `make CONFIG=FRACSP8AIO`.

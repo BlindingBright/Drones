@@ -1,6 +1,6 @@
 # BetaFlight 3D Edition: firmware for every board
 
-**v0.3.3-test**: 90 flight controllers, all built from the same commit (`fb947bea1`, **Betaflight 2026.6.2** base).
+**v0.3.3-test**: 95 flight controllers, all built from the same commit (`fb947bea1`, **Betaflight 2026.6.2** base).
 After flashing, the CLI `version` command shows `2026.6.2 ... (fb947bea1)`. All files are on the
 [v0.3.3-test release page](https://github.com/BlindingBright/betaflight/releases/tag/v0.3.3-3d-test).
 Then paste a **[preset](PRESETS.md)** (31 mm whoop or 6S 5-inch) or follow the **[testing guide](TESTING_GUIDE.md)**.
@@ -11,6 +11,13 @@ Then paste a **[preset](PRESETS.md)** (31 mm whoop or 6S 5-inch) or follow the *
 > Board not listed? **[Request a build](https://forms.gle/1p93ZjiqDp1PLWA96).**
 
 **v0.3.3:** same 90 boards as v0.3.2, rebuilt with the two new 3D fixes.
+
+**Added in v0.3.3 (requested boards):** NewBeeDrone Hummingbird 255 AIO `HUMMINGBIRD_AIO255`, NewBeeDrone Infinity200 F4
+`NBD_INFINITYF4`. Same commit (`fb947bea1`); these two files are in [firmware/](firmware/) until they're added to the release page.
+
+**Added in v0.3.3 (Rotor Riot boards):** Rotor Riot Brave F7 / F7 V2 `RRIOT_F722`, Flywoo GOKU GN745 V3 (ICM42688)
+`FLYWOOF745AIOV2`, TBS Lucid H7 V3 `TBS_LUCID_H7_V3`. These cover the FCs Rotor Riot sells and puts in its Built & Tuned quads; the
+rest of Rotor Riot's boards were already on this list. Also in [firmware/](firmware/) until they're on the release page.
 
 **Added in v0.3.2 (requested board):** JHEMCU F745 V2 `JHEF745V2`. **Renamed upstream in 2026.6:** Axisflying Argus F7 AIO is now
 `AXISFLYINGF7AIO` (was `ARGUSF7AIO`, same pins).
@@ -69,6 +76,7 @@ Find your board name: Betaflight Configurator → CLI → `version`. The name at
 | HGLRC Zeus F722 AIO | `ZEUSF722_AIO` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_ZEUSF722_AIO.hex) |
 | HGLRC F411 SX1280 AIO (ELRS) | `HGLRCF411SX1280` | STM32F411 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_HGLRCF411SX1280.hex) |
 | NewBeeDrone Infinity AIO V2 Pro | `NBD_INFINITYAIOV2PRO` | STM32F745 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_NBD_INFINITYAIOV2PRO.hex) |
+| NewBeeDrone Hummingbird 255 AIO (AM32 50A, 3-6S) | `HUMMINGBIRD_AIO255` | AT32F435G | [⬇ hex](firmware/HUMMINGBIRD_AIO255/BetaFlight3DEdition_v0.3.3-test_HUMMINGBIRD_AIO255.hex) |
 | NeutronRC G4 AIO | `NEUTRONRCG4AIO` | STM32G47x | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_NEUTRONRCG4AIO.hex) |
 | LUX Micro AIO | `LUXMICROAIO` | STM32G47x | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_LUXMICROAIO.hex) |
 | Airbot G4 AIO | `AIRBOTG4AIO` | STM32G47x | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_AIRBOTG4AIO.hex) |
@@ -76,6 +84,7 @@ Find your board name: Betaflight Configurator → CLI → `version`. The name at
 | Foxeer F745 AIO V4 | `FOXEERF745V4_AIO` | STM32F745 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_FOXEERF745V4_AIO.hex) |
 | SpeedyBee F745 AIO | `SPEEDYBEE_F745_AIO` | STM32F745 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_SPEEDYBEE_F745_AIO.hex) |
 | Flywoo GOKU GN745 AIO | `FLYWOOF745AIO` | STM32F745 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_FLYWOOF745AIO.hex) |
+| Flywoo GOKU GN745 V3 AIO (AM32 45A, ICM42688 gyro) | `FLYWOOF745AIOV2` | STM32F745 | [⬇ hex](firmware/FLYWOOF745AIOV2/BetaFlight3DEdition_v0.3.3-test_FLYWOOF745AIOV2.hex) |
 | Axisflying Argus F7 AIO (renamed upstream, was `ARGUSF7AIO`) | `AXISFLYINGF7AIO` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_AXISFLYINGF7AIO.hex) |
 | Skystars F405 AIO | `SKYSTARSF405AIO` | STM32F405 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_SKYSTARSF405AIO.hex) |
 | JHEMCU F435 | `JHEF435` | AT32F435G | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_JHEF435.hex) |
@@ -87,6 +96,8 @@ Find your board name: Betaflight Configurator → CLI → `version`. The name at
 | **5-inch / stack** | | | |
 | TBS Lucid FC | `TBS_LUCID_FC` | AT32F435M | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_FC.hex) |
 | TBS Lucid H7 | `TBS_LUCID_H7` | STM32H743 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_H7.hex) |
+| TBS Lucid H7 V3 | `TBS_LUCID_H7_V3` | STM32H743 | [⬇ hex](firmware/TBS_LUCID_H7_V3/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_H7_V3.hex) |
+| Rotor Riot Brave F7 / F7 V2 (Tanq 2, CL2-AIR, Skyliner builds) | `RRIOT_F722` | STM32F722 | [⬇ hex](firmware/RRIOT_F722/BetaFlight3DEdition_v0.3.3-test_RRIOT_F722.hex) · [target + retune notes](targets/RRIOT_F722/README.md) |
 | Hobbywing XRotor F7 Conv (ZoeFPV's 5-inch 3D quad) | `HOBBYWING_XROTORF7CONV` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_HOBBYWING_XROTORF7CONV.hex) · [2026.6.2 base, v0.1 only](https://github.com/BlindingBright/betaflight/releases/download/v0.1.0-3d-test-2026.6/BetaFlight3DEdition_v0.1.0-test-2026.6_HOBBYWING_XROTORF7CONV.hex) · [5-inch preset](tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt) |
 | SpeedyBee F405 V3 | `SPEEDYBEEF405V3` | STM32F405 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_SPEEDYBEEF405V3.hex) |
 | SpeedyBee F405 V4 | `SPEEDYBEEF405V4` | STM32F405 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_SPEEDYBEEF405V4.hex) |
@@ -114,6 +125,7 @@ Find your board name: Betaflight Configurator → CLI → `version`. The name at
 | T-Motor F7 V2 | `TMOTORF7V2` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TMOTORF7V2.hex) |
 | Flywoo F405S AIO | `FLYWOOF405S_AIO` | STM32F405 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_FLYWOOF405S_AIO.hex) |
 | BetaFPV F405 | `BETAFPVF405` | STM32F405 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_BETAFPVF405.hex) |
+| NewBeeDrone Infinity200 F4 | `NBD_INFINITYF4` | STM32F405 | [⬇ hex](firmware/NBD_INFINITYF4/BetaFlight3DEdition_v0.3.3-test_NBD_INFINITYF4.hex) |
 | BetaFPV F722 | `BETAFPVF722` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_BETAFPVF722.hex) |
 | Flywoo GOKU F722 Pro V2 (incl. Pro Mini V2 20x20 stack, ICM42688 gyro) | `FLYWOOF722PROV2` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_FLYWOOF722PROV2.hex) |
 | Flywoo GOKU F722 Pro (V1, incl. Mini 20x20 stack, MPU6000 gyro) | `FLYWOOF722PRO` | STM32F722 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_FLYWOOF722PRO.hex) |
@@ -155,3 +167,17 @@ Notes on requested boards:
   every pack, and expect a short log (fly the flips early in the pack).
 - **Flywoo GOKU F722 Pro V2 / Sequre H7 V2**: 16 MB flash; on a 5-inch at 8 kHz, `set blackbox_sample_rate = 1/4` or `1/8`
   helps a full pack fit.
+- **NewBeeDrone Hummingbird 255 AIO (`HUMMINGBIRD_AIO255`)**: AT32F435 with built-in AM32 50A ESCs, 3-6S. Has blackbox flash.
+  Not flown on the 3D Edition yet: bench-check props off first.
+- **NewBeeDrone Infinity200 F4 (`NBD_INFINITYF4`)**: STM32F405 FC for a separate 4-in-1 ESC (run AM32 v2.22 on it), 16 MB
+  blackbox flash. Not flown on the 3D Edition yet: bench-check props off first.
+- **Rotor Riot Brave F7 / F7 V2 (`RRIOT_F722`)**: built from a **modernised 2026.6 target**
+  ([targets/RRIOT_F722](targets/RRIOT_F722/README.md)). Same pins as the official target, plus Rotor Riot's PIT MODE pin, current and
+  voltage calibration, connector UART defaults and bidirectional DShot built in. BMI270 gyro, 16 MB blackbox flash.
+  **Rotor Riot's Built & Tuned quads need a retune on it, especially the D-term.** Their stock tunes are 4.5.1 2D tunes:
+  2026.6 renamed the D settings (a pasted 4.5 `d_roll` becomes the new *base* D), and 3D reversals plus 3D props want much
+  less D. See the [retune notes](targets/RRIOT_F722/README.md#rotor-riot-plan-to-retune-every-brave-f7-quad). Not flown on the 3D
+  Edition yet.
+- **Flywoo GOKU GN745 V3**: sold with two gyros. Check CLI `version`: `FLYWOOF745AIOV2` (ICM42688) or `FLYWOOF745AIO`
+  (MPU6000). Flash the matching file. Used in Rotor Riot's Cinemini and Tanq S DJI builds.
+- **TBS Lucid H7**: `TBS_LUCID_H7` and `TBS_LUCID_H7_V3` have different pins. Flash the one `version` shows.
