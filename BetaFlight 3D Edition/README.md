@@ -4,7 +4,7 @@
 center hold their attitude better instead of drifting after every motor reversal, and the 2D shortcuts that send a 3D quad into
 reverse (failsafe, low-voltage cutoff, throttle curve) are fixed.
 
-> **Status: v0.3.3-test (test firmware, Betaflight 2026.6.2 base, [95 boards](BOARDS.md)).** Developed and flight-tested by
+> **Status: v0.3.3-test (test firmware, Betaflight 2026.6.2 base, [96 boards](BOARDS.md)).** Developed and flight-tested by
 > ZoeFPV on a 31 mm whoop and a 6S 5-inch. v0.3.3 has flown on the **5-inch** (several packs with blackbox logs); the whoop tune
 > was flown on the earlier Betaflight 4.5 version (v0.3.1) and has since flown on 2026.6 (v0.3.3): the pilot says it felt good, logs to follow. We need logs from more pilots and more
 > quads before proposing it to the main Betaflight project. Use it for testing; for everyday flying official Betaflight is the safe choice.
@@ -48,7 +48,7 @@ and how to adapt the tune to your quad.
 
 | | |
 |---|---|
-| **Firmware, 95 boards** | **[BOARDS.md](BOARDS.md)** · [v0.3.3-test release page](https://github.com/BlindingBright/betaflight/releases/tag/v0.3.3-3d-test) |
+| **Firmware, 96 boards** | **[BOARDS.md](BOARDS.md)** · [v0.3.3-test release page](https://github.com/BlindingBright/betaflight/releases/tag/v0.3.3-3d-test) |
 | **TBS Lucid AIO 1-2S** | **[⬇ BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex)** · [copy in this folder](firmware/TBS_LUCID_AIO/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) |
 | **CrazyBee F4 SX1280** | **[⬇ BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex)** · [copy in this folder](firmware/CRAZYBEEF4SX1280/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex) · [settings](tunes/3D_Edition_settings_CRAZYBEEF4SX1280.txt) |
 | **Presets** | [31 mm whoop](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) · [6S 5-inch](tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt) |
@@ -88,7 +88,7 @@ One quad isn't proof: that's why we need your logs.
 - On the 5-inch a small roll twitch (about 25 °/s at ~11 Hz) follows throttle changes; the cause is not found yet.
 - The per-direction memory is often no better than zero on roll and yaw on the 5-inch (pitch trim is where it helps).
 - The throttle safety fixes (failsafe, low-voltage cutoff, `thr_mid`, sag compensation) have unit tests but are not bench-tested on hardware: [FEATURE_TESTING.md](FEATURE_TESTING.md).
-- Most of the 95 boards are built from the official Betaflight targets and have not been flown with the 3D Edition.
+- Most of the 96 boards are built from the official Betaflight targets and have not been flown with the 3D Edition.
 
 ## Roadmap
 
@@ -103,7 +103,7 @@ One quad isn't proof: that's why we need your logs.
 |---|---|
 | **[PRESETS.md](PRESETS.md)** | The two presets: requirements, steps, what they set and leave alone |
 | **[HOW_IT_WORKS.md](HOW_IT_WORKS.md)** | Every change from stock Betaflight: how it works and why, settings reference, evidence |
-| [BOARDS.md](BOARDS.md) | Firmware for all 95 boards |
+| [BOARDS.md](BOARDS.md) | Firmware for all 96 boards |
 | [TESTING_GUIDE.md](TESTING_GUIDE.md) | Pilot testing guide: 4 packs, stock vs 3D Edition |
 | [FEATURE_TESTING.md](FEATURE_TESTING.md) | Bench and flight tests for the safety fixes |
 | [CHANGELOG.md](CHANGELOG.md) | Version history and upgrade notes |
