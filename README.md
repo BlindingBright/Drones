@@ -30,6 +30,8 @@ TBS Lucid AIO. It can fly upright and inverted, flipping motor direction mid-air
 the printable mounts, the Fusion 360 design, a Betaflight tune and the AM32 ESC configs that go with it,
 plus all the blackbox logs and analysis from tuning it.
 
+**🔌 Wiring:** the [Lil Horny wiring diagram](Lil%20Horny/README.md#wiring) shows the receiver and O4 Lite soldered to the Lucid AIO, pad by pad.
+
 The frame is based on the **Fractal 65** by Fractal Engineering, and all credit for the frame goes to them.
 I tested the prints on a cut-down Fractal 65/75 and a cut-down Pavo Pico, and they fit both.
 
@@ -50,6 +52,7 @@ I tested the prints on a cut-down Fractal 65/75 and a cut-down Pavo Pico, and th
 Lil Horny/
 ├── Frame Files/          Printable mounts (.obj / .stl), Fusion 360 design (.f3d + script), Lucid AIO .step
 │   └── stl/              TPU standoffs (several heights)
+├── Wiring/               Wiring diagram (.png) and a browser copy with Betaflight setup notes (.html)
 ├── Tune/
 │   ├── Lil Horny 3D Master Tune.txt   Betaflight 4.5.1 CLI "diff all" — the current tune
 │   ├── esc1-4_config.bin              AM32 settings for each ESC

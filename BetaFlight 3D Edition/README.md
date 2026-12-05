@@ -17,7 +17,7 @@ tune only: **it never touches your board, ports, switches, motor order or rates*
 | | 🛸 **31 mm 3D whoop** | 🚁 **6S 5-inch 3D** |
 |---|---|---|
 | **Preset** | **[⬇ LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** | **[⬇ Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt](tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt)** |
-| Made on | "Lil Horny": TBS Lucid AIO 1-2S, 31 mm props, AM32 | "Unicorn": Hobbywing XRotor F7 (flown) and a T-Motor F7 twin (hover-tested), 6S 2010 motors, APC 5x4 3D props, AM32 |
+| Made on | "Lil Horny": TBS Lucid AIO 1-2S, 31 mm props, AM32 · [🔌 wiring diagram](../Lil%20Horny/README.md#wiring) | "Unicorn": Hobbywing XRotor F7 (flown) and a T-Motor F7 twin (hover-tested), 6S 2010 motors, APC 5x4 3D props, AM32 |
 | Firmware | [Lucid AIO](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) · [all boards](BOARDS.md) | [XRotor F7](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_HOBBYWING_XROTORF7CONV.hex) · [T-Motor F7](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TMOTORF7.hex) · [all boards](BOARDS.md) |
 | Status | Tune flown on v0.3.1, then on v0.3.3 (2026.6): felt good, logs to follow | **Flown on v0.3.3**; feels close to perfect |
 
@@ -49,7 +49,7 @@ and how to adapt the tune to your quad.
 | | |
 |---|---|
 | **Firmware, 96 boards** | **[BOARDS.md](BOARDS.md)** · [v0.3.3-test release page](https://github.com/BlindingBright/betaflight/releases/tag/v0.3.3-3d-test) |
-| **TBS Lucid AIO 1-2S** | **[⬇ BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex)** · [copy in this folder](firmware/TBS_LUCID_AIO/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) |
+| **TBS Lucid AIO 1-2S** | **[⬇ BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex)** · [copy in this folder](firmware/TBS_LUCID_AIO/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) · [🔌 wiring diagram](../Lil%20Horny/README.md#wiring) |
 | **CrazyBee F4 SX1280** | **[⬇ BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex)** · [copy in this folder](firmware/CRAZYBEEF4SX1280/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex) · [settings](tunes/3D_Edition_settings_CRAZYBEEF4SX1280.txt) |
 | **Presets** | [31 mm whoop](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) · [6S 5-inch](tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt) |
 | **Source** | [zip](https://github.com/BlindingBright/betaflight/archive/refs/tags/v0.3.3-3d-test.zip) · [tar.gz](https://github.com/BlindingBright/betaflight/archive/refs/tags/v0.3.3-3d-test.tar.gz) · [browse](https://github.com/BlindingBright/betaflight/tree/3d-v0.3.3) · [build it yourself](BUILD_FROM_SOURCE.md) |

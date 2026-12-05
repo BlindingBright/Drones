@@ -47,7 +47,7 @@ Find your board name: Betaflight Configurator → CLI → `version`. The name at
 | Board | Betaflight target | MCU | Download (v0.3.3, 2026.6.2 base) |
 |---|---|---|---|
 | **Whoop / AIO** | | | |
-| TBS Lucid AIO 1-2S | `TBS_LUCID_AIO` | AT32F435M | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) ·  [31 mm whoop preset](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) |
+| TBS Lucid AIO 1-2S | `TBS_LUCID_AIO` | AT32F435M | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) ·  [31 mm whoop preset](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) · [🔌 wiring diagram](../Lil%20Horny/README.md#wiring) |
 | Happymodel CrazyBee F4 SX1280 (ELRS) | `CRAZYBEEF4SX1280` | STM32F411 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4SX1280.hex) |
 | Happymodel CrazyBee F4 DX | `CRAZYBEEF4DX` | STM32F411 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4DX.hex) |
 | Happymodel CrazyBee F4 FR | `CRAZYBEEF4FR` | STM32F411 | [⬇ hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_CRAZYBEEF4FR.hex) |

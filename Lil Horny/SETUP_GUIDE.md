@@ -18,6 +18,7 @@ See it fly: <https://www.youtube.com/watch?v=3YmYATX25bI>
 - [ ] Frame: Fractal 65/75 or Pavo Pico, cut down
 - [ ] TBS Lucid AIO 1-2S (flight controller + AM32 ESC)
 - [ ] DJI O4 Lite
+- [ ] ELRS receiver (a RadioMaster RP2 is shown in the [wiring diagram](README.md#wiring))
 - [ ] 4× 0802 16000kv motors
 - [ ] Gemfan 123D props (31 mm)
 - [ ] 2S 200–300 mAh batteries (Tattu recommended): [one](https://www.amazon.com/dp/B097BVFYLX/),
@@ -56,6 +57,10 @@ standoffs as `.stl`, plus a few other heights if you need more or less room.
 ---
 
 ## 3. Build the stack
+
+> 🔌 **Solder first.** Solder the receiver and the O4 Lite cable to the Lucid before you stack anything;
+> the Lucid goes in upside down, so its pads end up facing the O4 Lite. The
+> **[wiring diagram](README.md#wiring)** shows every pad.
 
 From the bottom up:
 

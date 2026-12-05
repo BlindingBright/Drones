@@ -1,6 +1,30 @@
 # Lil Horny — Project Info
 
-**New here? Start with the [Setup Guide](SETUP_GUIDE.md).**
+**New here? Start with the [Setup Guide](SETUP_GUIDE.md). Soldering? The [wiring diagram](#wiring) is right below.**
+
+## Wiring
+
+[![Lil Horny wiring diagram: RadioMaster RP2 and DJI O4 Lite soldered to the TBS Lucid AIO](Wiring/Lil_Horny_wiring.png)](Wiring/Lil_Horny_wiring.png)
+
+Click the diagram for full size. The boards are photos drawn to roughly the same scale, and every wire goes from the pin on the device to the pad on the Lucid.
+
+| Device pin | Lucid AIO pad | Wire |
+|---|---|---|
+| **RP2** RX | UART1 TX | yellow |
+| **RP2** TX | UART1 RX | white |
+| **RP2** 5V | 5V (top row, 1st pad) | red |
+| **RP2** GND | GND (top row, 2nd pad) | black |
+| **O4 Lite** TX | UART3 RX | blue |
+| **O4 Lite** RX | UART3 TX | green |
+| **O4 Lite** power | BAT+ | red |
+| **O4 Lite** GND | battery GND pad | black |
+| **O4 Lite** SBUS and the 2nd GND | not used; insulate them | |
+
+- TX always goes to RX. The receiver is on UART1 and the O4 Lite is on UART3.
+- The O4 Lite runs straight off the battery pads; DJI rates it for 3.7 to 13.2 V, so 2S is fine.
+- The Lucid sits upside down in the stack (motor plugs up), so these pads end up facing the O4 Lite. Solder everything before you stack it.
+- In Betaflight: UART1 is **Serial Rx** (CRSF); UART3 is **MSP** with Peripherals set to **VTX (MSP + DisplayPort)**. The master tune sets both ports for you; the 3D Edition preset leaves ports alone, so set them in the Ports tab.
+- Want a copy with the Betaflight setup notes? Download [`Wiring/Lil_Horny_wiring.html`](Wiring/Lil_Horny_wiring.html) and open it in your browser.
 
 Lil Horny is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en). Please follow that license.
 

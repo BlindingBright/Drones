@@ -6,7 +6,7 @@ preset for your quad, check the motors, fly.
 | | **31 mm 3D whoop** | **6S 5-inch 3D** |
 |---|---|---|
 | Preset file | **[LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt](tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** | **[Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt](tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt)** |
-| Flown on | "Lil Horny": TBS Lucid AIO 1-2S, 31 mm props, AM32, 12-pole motors | "Unicorn": Hobbywing XRotor F7 (flown); a T-Motor F7 twin runs it too (hover-tested), 6S, 2010 ~1950 kv, APC 5x4 3D props, AM32, ~700 g with GoPro |
+| Flown on | "Lil Horny": TBS Lucid AIO 1-2S, 31 mm props, AM32, 12-pole motors · [🔌 wiring diagram](../Lil%20Horny/README.md#wiring) | "Unicorn": Hobbywing XRotor F7 (flown); a T-Motor F7 twin runs it too (hover-tested), 6S, 2010 ~1950 kv, APC 5x4 3D props, AM32, ~700 g with GoPro |
 | Firmware | [Lucid AIO hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) · [other boards](BOARDS.md) | [XRotor F7 hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_HOBBYWING_XROTORF7CONV.hex) · [T-Motor F7 hex](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TMOTORF7.hex) · [other boards](BOARDS.md) |
 | Dynamic idle | 5000 rpm (flown) | 3000 rpm (hover-tested) |
 | PIDs P-I-D (roll / pitch / yaw) | 54-88-46 / 53-95-50 / 50-95 | 35-85-20 / 37-92-21 / 32-85 |
