@@ -12,7 +12,7 @@ Notes for testing each new 3D feature: what it does, how far it has been tested,
 
 ## Test status (2026-11-10)
 
-"Flown" = flight-tested with blackbox logs on ZoeFPV's Lil Horny (TBS Lucid AIO, 2S whoop, AM32). Everything else has passed
+"Flown" = flight-tested with blackbox logs on ZoeFPV's Hekate (TBS Lucid AIO, 2S whoop, AM32). Everything else has passed
 unit tests (real mixer, DShot and RC code, both motor directions) and code review, but **not yet a test on real hardware**:
 that's what the tests below are for. "Flown" means flown on v0.3.1 (Betaflight 4.5.1 base) on the whoop. On the 2026.6.2 base (v0.3.2, v0.3.3) the I-term
 handling, reverse mixer fix and dynamic idle have flown on a 6S 5-inch; the whoop and every row marked "Not yet" still need a first flight there.
@@ -27,7 +27,7 @@ handling, reverse mixer fix and dynamic idle have flown on a 6S 5-inch; the whoo
 | Fix 1: low-voltage cutoff toward stick center | `vbat_cutoff_percent` < 100 | Not yet | Pass 56 bench attempt didn't engage the cutoff (only the warning voltage was raised); see test 1 |
 | Fix 2: failsafe stage 2 never reverses | `failsafe_procedure = AUTO-LAND` | Not yet | See test 2 |
 | Fix 3: `thr_mid` keeps stick center at zero thrust | `thr_mid` ≠ 50 with `thr_expo` | Not yet | See test 3 |
-| Fix 4: sag compensation in 3D | `vbat_sag_compensation` > 0 (default 0) | Not yet | Replay: ~6% held back at pack start on Lil Horny; see test 4 |
+| Fix 4: sag compensation in 3D | `vbat_sag_compensation` > 0 (default 0) | Not yet | Replay: ~6% held back at pack start on Hekate; see test 4 |
 | Fix 5 (v0.3.2): autopilot runs the motors upright | altitude hold (also failsafe landing on 2026.6), GPS rescue | Unit tests only | 2026.6 engages altitude hold in failsafe; stock kept the last motor direction, so after a link loss in reverse it drove the motors in reverse. Needs an accelerometer + altitude data (baro/GPS) to happen at all |
 
 Flight notes so far (v0.3.1, Pass 56): flies like Pass 53 ("seems solid"), no loop overruns, no stalls. With the defaults
@@ -95,7 +95,7 @@ save
       The warning voltage matters: sag compensation (test 4) uses it and switches itself off if it's left above the full voltage.
 
 **Good to know (stock behaviour, both versions).** With the defaults, `vbat_cutoff_percent = 100`, the cutoff is **off**: low and
-critical battery are only warnings, and nothing touches the throttle. 3D whoops sag hard (Lil Horny: down to ~3.1 V/cell under load,
+critical battery are only warnings, and nothing touches the throttle. 3D whoops sag hard (Hekate: down to ~3.1 V/cell under load,
 below 3.30 V/cell for ~30 s of a 100 s pack), so with a cutoff enabled it would latch on mid-flight, and stays on until you unplug.
 If the warnings flash constantly from sag, `vbat_duration_for_warning` / `vbat_duration_for_critical` (0.1 s units, e.g. 20 = 2 s)
 make them wait for a sustained low voltage.
@@ -156,7 +156,7 @@ the voltage drops, so the quad feels the same at the start and end of a pack. St
 takes the same fraction off the top of the direction the motors are running; idle and dynamic idle are untouched.
 
 The amount follows Betaflight's stock math: most at 4.20 V/cell, nothing at `vbat_warning_cell_voltage` (3.50 V by default).
-**Expect a small effect on whoops:** Lil Horny's packs sit at ~3.85 → 3.4 V/cell under load, so the replay says it would hold
+**Expect a small effect on whoops:** Hekate's packs sit at ~3.85 → 3.4 V/cell under load, so the replay says it would hold
 back ~6% at the start of a pack and almost nothing after. Packs that stay higher under load (bigger quads) should see more.
 
 **How to test.** Same props, same spot, battery in the marked position, fly all 4 packs the same way (20+ flips, hold the new

@@ -144,4 +144,4 @@ Every `.hex` binary in this repository has passed:
 
 BlueJay3D is a 3D-focused fork of **[Bluejay](https://github.com/mathiasvr/bluejay)** by Mathias Rasmussen (`mathiasvr`) and **BLHeli_S** by Steffen Skaug (`4712`), with 3D commutation, proportional braking, and fast recovery techniques backported from **[AM32](https://github.com/AlkaMotors/AM32)** by AlkaMotors and **[ESCape32](https://github.com/neoxic/ESCape32)** by Arseniy (`neoxic`).
 Like Bluejay, the firmware and its source code are licensed under **GPL-3.0** ([`firmware/COPYING`](firmware/COPYING)).
-Developed for **ZoeFPV**'s "[Lil Horny](../Lil%20Horny/)" and "[BetaFlight 3D Edition](../BetaFlight%203D%20Edition/)".
+Developed for **ZoeFPV**'s "[Hekate](../Hekate%2075mm%20from%20ZoeFPV%20x%20LadyFPV/)" and "[BetaFlight 3D Edition](../BetaFlight%203D%20Edition/)".

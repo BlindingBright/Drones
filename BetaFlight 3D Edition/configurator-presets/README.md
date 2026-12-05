@@ -8,7 +8,7 @@ check-boxes instead of a paste. They are built on ZoeFPV's existing 4.5 preset (
 | Preset (file under `presets/2026.6/`) | For | Firmware |
 |---|---|---|
 | `tune/zoefpv/BF3D_ZoeFPV_5inch_6S_3D_tune.txt` | 6S 5-inch 3D ("Unicorn": XRotor F7, 2010 ~1950 kv, APC 5x4 3D) | **BetaFlight 3D Edition v0.3.3** |
-| `tune/zoefpv/BF3D_ZoeFPV_31mm_whoop_3D_tune.txt` | 1-2S 31 mm 3D whoop ("Lil Horny": TBS Lucid AIO, AM32) | **BetaFlight 3D Edition v0.3.3** |
+| `tune/zoefpv/BF3D_ZoeFPV_31mm_whoop_3D_tune.txt` | 1-2S 31 mm 3D whoop ("Hekate": TBS Lucid AIO, AM32) | **BetaFlight 3D Edition v0.3.3** |
 | `tune/zoefpv/zoefpv_3d_tuneup.txt` | 4S / 5S / 6S 3D with simplified tuning (the 4.5 preset, updated) | stock Betaflight 2026.6 (and BF3D) |
 | `rates/ZoeFPV_3D_rates.txt` | ZoeFPV's four 3D rate profiles (Z' Magic, Z' Buttr, Z's OG, KittFPV) | any 2026.6 |
 | `other/reset_3d.txt` | removes the 3D setup (2026.6 defaults) | any 2026.6 |

@@ -73,7 +73,7 @@ body:
     id: quad_details
     attributes:
       label: "Your 3D quad: frame, motors (size + kv), props, battery cells, and FC firmware"
-      placeholder: "e.g. 65mm 2S whoop, 0802 16000kv, Gemfan 123D, BetaFlight 3D Edition v0.3.1"
+      placeholder: "e.g. 75mm 2S whoop, 0802 16000kv, Gemfan 123D, BetaFlight 3D Edition v0.3.1"
     validations:
       required: true
   - type: dropdown

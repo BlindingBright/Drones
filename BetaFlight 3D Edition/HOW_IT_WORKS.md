@@ -107,7 +107,7 @@ props can use it.
 
 ### Honest limits
 
-- The memory is a *noisy estimate* of the trim. On Lil Horny pitch trim is large (about +20 to +27 upright, −37 to −57 inverted)
+- The memory is a *noisy estimate* of the trim. On Hekate pitch trim is large (about +20 to +27 upright, −37 to −57 inverted)
   and the memory beats starting from zero. On the 5-inch the real trim is small next to flip-to-flip variation and the memory is
   often **no better than zero on roll and yaw**; improving the estimate is on the [roadmap](README.md#roadmap).
 - Per-pack variation on a single quad is ±20-40 %, so no single flight proves a benefit. That is why logs from other quads matter.
@@ -157,7 +157,7 @@ or desync. **Stock Betaflight does not run it in 3D at all**: the code lives onl
 
 | Quad | `dyn_idle_min_rpm` | `dyn_idle_max_increase` | Status |
 |---|---|---|---|
-| 1S/2S whoop (31 mm) | 50 | 100 | Flown on Lil Horny |
+| 1S/2S whoop (31 mm) | 50 | 100 | Flown on Hekate |
 | 6S 5-inch | 30 | 150 (default) | Hover-tested; the log shows the slowest motor held at ~3000 rpm |
 
 **5-inch hover log** (XRotor, dynamic idle at 3000 rpm): the slowest motor sat at about 3000-3100 rpm and was below 3000 rpm for
@@ -268,13 +268,13 @@ Seven flight-plan tests don't compile with gcc's C++ front end on stock 2026.6.2
 
 | What | Where | Result |
 |---|---|---|
-| Per-direction memory + RPM release + `FLIP` | Lil Horny (2S whoop), 2 test days, 15 flights | Hold ends ~150 ms after a flip (vs 250); learned trims fill to ~100 %; trim error in the 130-250 ms after a flip about 65 % smaller; pitch drift after flips about 20 % lower |
-| `GATED` anti-gravity + approach 15 + 3D dynamic idle | Lil Horny, one same-day A/B, 2 + 2 packs, 143 flips | Not worse than stock in any window; about 19 % less shake in the first 60 ms after a flip; restarting motors get ~10 % command instead of ~3 %; no stalls; pilot preferred it. One day, one quad |
+| Per-direction memory + RPM release + `FLIP` | Hekate (2S whoop), 2 test days, 15 flights | Hold ends ~150 ms after a flip (vs 250); learned trims fill to ~100 %; trim error in the 130-250 ms after a flip about 65 % smaller; pitch drift after flips about 20 % lower |
+| `GATED` anti-gravity + approach 15 + 3D dynamic idle | Hekate, one same-day A/B, 2 + 2 packs, 143 flips | Not worse than stock in any window; about 19 % less shake in the first 60 ms after a flip; restarting motors get ~10 % command instead of ~3 %; no stalls; pilot preferred it. One day, one quad |
 | Frozen I-term not rotated (v0.3.3) | 6S 5-inch (XRotor, AM32) | 36 of 36 reversal holds with zero I-term change; v0.3.2 changed up to 41 / 32 / 150 units on roll / pitch / yaw in one hold |
 | Reverse mixer bounds (v0.3.3) | same 5-inch | Logged inverted motor outputs follow the corrected bounds in every pack |
 | Dynamic idle 3000 rpm | same 5-inch, hover | Slowest motor held at ~3000 rpm, no stalls (see [section 3](#3-dynamic-idle-in-3d)) |
 | Safety fixes (section 4) | unit tests only | Not yet bench-tested on hardware |
-| Whoop on the 2026.6 base (v0.3.3) | Lil Horny | Flown with the tune translated from the flown 4.5 one; pilot report: felt good. Logs not analysed yet |
+| Whoop on the 2026.6 base (v0.3.3) | Hekate | Flown with the tune translated from the flown 4.5 one; pilot report: felt good. Logs not analysed yet |
 
 Known open issue: on the 5-inch a small roll twitch (about 25 °/s at ~11 Hz) follows throttle changes. It was already present on stock-like
 tunes and is not caused by the 3D changes as far as the logs show; the cause is not found yet.

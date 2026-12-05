@@ -16,7 +16,7 @@ Packs 1 & 2 (Block A): Emulates stock Bluejay v0.21.0 commutation/braking on the
   0x1A21: 0
 
 ## BlockB_1S_2S_Whoop.bin
-Packs 3 & 4 (Block B - 1S/2S 3D Whoop): Calibrated for 0702/0802/1002 high-KV whoops (e.g. Lil Horny).
+Packs 3 & 4 (Block B - 1S/2S 3D Whoop): Calibrated for 0702/0802/1002 high-KV whoops (e.g. Hekate).
   0x1A03: 33
   0x1A05: 3
   0x1A09: 29

@@ -1,10 +1,10 @@
-# Lil Horny — Project Info
+# Hekate 75mm from ZoeFPV x LadyFPV — Project Info
 
 **New here? Start with the [Setup Guide](SETUP_GUIDE.md). Soldering? The [wiring diagram](#wiring) is right below.**
 
 ## Wiring
 
-[![Lil Horny wiring diagram: RadioMaster RP2 and DJI O4 Lite soldered to the TBS Lucid AIO](Wiring/Lil_Horny_wiring.png)](Wiring/Lil_Horny_wiring.png)
+[![Hekate wiring diagram: RadioMaster RP2 and DJI O4 Lite soldered to the TBS Lucid AIO](Wiring/Hekate_75mm_wiring.png)](Wiring/Hekate_75mm_wiring.png)
 
 Click the diagram for full size. The boards are photos drawn to roughly the same scale, and every wire goes from the pin on the device to the pad on the Lucid.
 
@@ -24,9 +24,9 @@ Click the diagram for full size. The boards are photos drawn to roughly the same
 - The O4 Lite runs straight off the battery pads; DJI rates it for 3.7 to 13.2 V, so 2S is fine.
 - The Lucid sits upside down in the stack (motor plugs up), so these pads end up facing the O4 Lite. Solder everything before you stack it.
 - In Betaflight: UART1 is **Serial Rx** (CRSF); UART3 is **MSP** with Peripherals set to **VTX (MSP + DisplayPort)**. The master tune sets both ports for you; the 3D Edition preset leaves ports alone, so set them in the Ports tab.
-- Want a copy with the Betaflight setup notes? Download [`Wiring/Lil_Horny_wiring.html`](Wiring/Lil_Horny_wiring.html) and open it in your browser.
+- Want a copy with the Betaflight setup notes? Download [`Wiring/Hekate_75mm_wiring.html`](Wiring/Hekate_75mm_wiring.html) and open it in your browser.
 
-Lil Horny is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en). Please follow that license.
+Hekate 75mm from ZoeFPV x LadyFPV is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en). Please follow that license.
 
 All project files are in this folder, and the project is updated regularly on
 [Google Drive](https://drive.google.com/drive/folders/10FEdRLiF6wVrJK5k8aDCwKiYdItE1z3n?usp=drive_link).
@@ -61,7 +61,7 @@ Fits 200 mAh to 300 mAh 2S packs with the same battery mount- Tattu packs recomm
 - 3D settings: 1504 high, 1496 low, 1500 mid
 - 3D deadband in the Receiver tab set to 3
 
-Full CLI settings: [`Tune/Lil Horny 3D Master Tune.txt`](Tune/Lil%20Horny%203D%20Master%20Tune.txt)
+Full CLI settings: [`Tune/Hekate 3D Master Tune.txt`](Tune/Hekate%203D%20Master%20Tune.txt)
 
-> **Want the 3D improvements? Use BetaFlight 3D Edition (Betaflight 2026.6.2 based) instead:** flash the [Lucid AIO firmware](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) and paste the **[31 mm whoop preset](../BetaFlight%203D%20Edition/tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** instead of the master tune below. It is this same tune translated to 2026.6 (flown on 2026.6: felt good, logs to follow; hover-test first on your own build). Details: [PRESETS.md](../BetaFlight%203D%20Edition/PRESETS.md).
+> **Want the 3D improvements? Use BetaFlight 3D Edition (Betaflight 2026.6.2 based) instead:** flash the [Lucid AIO firmware](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) and paste the **[31 mm whoop preset](../BetaFlight%203D%20Edition/tunes/Hekate75_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** instead of the master tune below. It is this same tune translated to 2026.6 (flown on 2026.6: felt good, logs to follow; hover-test first on your own build). Details: [PRESETS.md](../BetaFlight%203D%20Edition/PRESETS.md).
 

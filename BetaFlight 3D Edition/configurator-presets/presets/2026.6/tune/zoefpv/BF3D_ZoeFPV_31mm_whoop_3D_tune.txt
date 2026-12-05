@@ -1,15 +1,15 @@
-#$ TITLE: BetaFlight 3D Edition: ZoeFPV 31mm 3D whoop tune (Lil Horny)
+#$ TITLE: BetaFlight 3D Edition: ZoeFPV 31mm 3D whoop tune (Hekate)
 #$ FIRMWARE_VERSION: 2026.6
 #$ CATEGORY: TUNE
 #$ STATUS: EXPERIMENTAL
-#$ KEYWORDS: 3d, bf3d, betaflight 3d edition, whoop, 31mm, 1s, 2s, lil horny, zoefpv, tbs lucid, upside down, reversible, dynamic idle
+#$ KEYWORDS: 3d, bf3d, betaflight 3d edition, whoop, 31mm, 1s, 2s, hekate, hekate 75mm, ladyfpv, zoefpv, tbs lucid, upside down, reversible, dynamic idle
 #$ AUTHOR: ZoeFPV
 
 #$ PARSER: MARKED
 
-#$ DESCRIPTION: Complete 3D tune for a 1-2S 31 mm 3D whoop, from ZoeFPV's "Lil Horny": TBS Lucid AIO, 31 mm props, AM32 ESCs, 12-pole motors. The tune was flown on BetaFlight 3D Edition v0.3.1 (Betaflight 4.5.1), translated to the 2026.6 setting names, and since flown on v0.3.3 (pilot report: felt good; logs not analysed yet). Treat the first pack as a test: hover first.
+#$ DESCRIPTION: Complete 3D tune for a 1-2S 31 mm 3D whoop, from ZoeFPV's "Hekate": TBS Lucid AIO, 31 mm props, AM32 ESCs, 12-pole motors. The tune was flown on BetaFlight 3D Edition v0.3.1 (Betaflight 4.5.1), translated to the 2026.6 setting names, and since flown on v0.3.3 (pilot report: felt good; logs not analysed yet). Treat the first pack as a test: hover first.
 #$ DESCRIPTION:
-#$ DESCRIPTION: Written PID profile 0, named LilHorny. Does NOT change your board, ports, switches, motor order, motor_poles, pid_process_denom or rates.
+#$ DESCRIPTION: Written PID profile 0, named Hekate75. Does NOT change your board, ports, switches, motor order, motor_poles, pid_process_denom or rates.
 #$ DESCRIPTION:
 #$ DESCRIPTION: Set your own motor_poles first (12 for the usual 12-pole whoop motors): dynamic idle and the RPM filter compute rpm from it.
 #$ DESCRIPTION:
@@ -71,7 +71,7 @@ set acc_lpf_hz = 25
 
 # -- PID profile 0 --
 profile 0
-set profile_name = LilHorny
+set profile_name = Hekate75
 # PIDs: roll 54 / 88 / 46 (D max 53, FF 132), pitch 53 / 95 / 50 (D max 55, FF 110), yaw 50 / 95 (FF 120)
 set p_roll = 54
 set i_roll = 88

@@ -17,20 +17,20 @@ fixes places where stock Betaflight sends reverse thrust in 3D (low-voltage cuto
 compensation work in 3D.
 **v0.3.3-test** (Betaflight 2026.6.2 base; flown on a 6S 5-inch) adds two more 3D fixes and has ready-to-flash files for **[90 boards](BetaFlight%203D%20Edition/BOARDS.md)**
 (whoop AIOs and 5-inch stacks; others: [request a build](https://forms.gle/1p93ZjiqDp1PLWA96)), the full source, and two **ready-to-paste tune presets**:
-a **[31 mm 3D whoop](BetaFlight%203D%20Edition/tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** and a **[6S 5-inch](BetaFlight%203D%20Edition/tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt)**
+a **[31 mm 3D whoop](BetaFlight%203D%20Edition/tunes/Hekate75_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** and a **[6S 5-inch](BetaFlight%203D%20Edition/tunes/Unicorn_5inch_MAIN_tune_preset_BF3D_v0.3.3.txt)**
 (start with **[PRESETS.md](BetaFlight%203D%20Edition/PRESETS.md)**). Every change from stock Betaflight, how it works and why:
 **[HOW_IT_WORKS.md](BetaFlight%203D%20Edition/HOW_IT_WORKS.md)**. Prefer to compare against stock first? The easy 4-pack
 [testing guide](BetaFlight%203D%20Edition/TESTING_GUIDE.md).
 3D pilots: please fly it and [send your logs](https://forms.gle/Vfq3c2W7Lp5FE36t5)!
 
-## Latest project: Lil Horny (3D whoop)
+## Latest project: Hekate 75mm from ZoeFPV x LadyFPV (3D whoop)
 
-**[Lil Horny](Lil%20Horny/)** is a 65 mm 3D (reversible-motor) whoop built around a DJI O4 Lite and a
+**[Hekate 75mm from ZoeFPV x LadyFPV](Hekate%2075mm%20from%20ZoeFPV%20x%20LadyFPV/)** is a 75 mm 3D (reversible-motor) whoop built around a DJI O4 Lite and a
 TBS Lucid AIO. It can fly upright and inverted, flipping motor direction mid-air. The folder includes
 the printable mounts, the Fusion 360 design, a Betaflight tune and the AM32 ESC configs that go with it,
 plus all the blackbox logs and analysis from tuning it.
 
-**🔌 Wiring:** the [Lil Horny wiring diagram](Lil%20Horny/README.md#wiring) shows the receiver and O4 Lite soldered to the Lucid AIO, pad by pad.
+**🔌 Wiring:** the [Hekate wiring diagram](Hekate%2075mm%20from%20ZoeFPV%20x%20LadyFPV/README.md#wiring) shows the receiver and O4 Lite soldered to the Lucid AIO, pad by pad.
 
 The frame is based on the **Fractal 65** by Fractal Engineering, and all credit for the frame goes to them.
 I tested the prints on a cut-down Fractal 65/75 and a cut-down Pavo Pico, and they fit both.
@@ -49,36 +49,36 @@ I tested the prints on a cut-down Fractal 65/75 and a cut-down Pavo Pico, and th
 ### What's in the folder
 
 ```
-Lil Horny/
+Hekate 75mm from ZoeFPV x LadyFPV/
 ├── Frame Files/          Printable mounts (.obj / .stl), Fusion 360 design (.f3d + script), Lucid AIO .step
 │   └── stl/              TPU standoffs (several heights)
 ├── Wiring/               Wiring diagram (.png) and a browser copy with Betaflight setup notes (.html)
 ├── Tune/
-│   ├── Lil Horny 3D Master Tune.txt   Betaflight 4.5.1 CLI "diff all" — the current tune
+│   ├── Hekate 3D Master Tune.txt      Betaflight 4.5.1 CLI "diff all" — the current tune
 │   ├── esc1-4_config.bin              AM32 settings for each ESC
 │   └── Logs and Analysis/             Blackbox logs, plots, TUNING_NOTES.md, ESC_TEST_PLAN.md
 ├── README.md              Project info and build list
 ├── SETUP_GUIDE.md         Step-by-step build and setup guide
-└── Lil Horny - Lisence Info Please Read.txt
+└── Hekate - Lisence Info Please Read.txt
 ```
 
 ### Setting it up
 
-**Step-by-step instructions: [Lil Horny Setup Guide](Lil%20Horny/SETUP_GUIDE.md).** Quick version:
+**Step-by-step instructions: [Hekate Setup Guide](Hekate%2075mm%20from%20ZoeFPV%20x%20LadyFPV/SETUP_GUIDE.md).** Quick version:
 
 1. **Print the mounts** from `Frame Files/`. The standoffs are meant to be printed in TPU.
 2. **ESCs (AM32 2.21):** load the `Tune/esc*_config.bin` files with [am32.ca/configurator](https://am32.ca/configurator)
    (props off, battery plugged in). The key settings are: bidirectional ON, 12 motor poles, timing 15°,
    startup power 100, min duty 3, motor KV 2200 (stock is fine), complementary PWM ON and running brake 10.
    Updating AM32 can reset these values (it changed timing to 22.5° on mine), so check them again after any flash.
-3. **Betaflight 4.5.1:** paste `Tune/Lil Horny 3D Master Tune.txt` into the CLI and it will `save`.
-   *(Want the 3D improvements? Flash [BetaFlight 3D Edition](BetaFlight%203D%20Edition/) and paste the [31 mm whoop preset](BetaFlight%203D%20Edition/tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) instead: see [PRESETS.md](BetaFlight%203D%20Edition/PRESETS.md).)*
+3. **Betaflight 4.5.1:** paste `Tune/Hekate 3D Master Tune.txt` into the CLI and it will `save`.
+   *(Want the 3D improvements? Flash [BetaFlight 3D Edition](BetaFlight%203D%20Edition/) and paste the [31 mm whoop preset](BetaFlight%203D%20Edition/tunes/Hekate75_31mm_whoop_tune_preset_BF3D_v0.3.3.txt) instead: see [PRESETS.md](BetaFlight%203D%20Edition/PRESETS.md).)*
    It turns on 3D mode (1496 low / 1500 neutral / 1504 high, with a deadband of 3), sets
    `motor_poles = 12` and enables bidirectional DShot.
    Before the first flight, check in the Motors tab (props off) that all four motors spin the right way in both directions. Change motor direction settings via CLI, using the built in motor direction change in BetaFlight is currently bugged and will cause motors to go full throttle on the bench.
 
 The full pass-by-pass story of the tune — what was changed, why, and what the logs showed — is in
-[`Tune/Logs and Analysis/TUNING_NOTES.md`](Lil%20Horny/Tune/Logs%20and%20Analysis/TUNING_NOTES.md).
+[`Tune/Logs and Analysis/TUNING_NOTES.md`](Hekate%2075mm%20from%20ZoeFPV%20x%20LadyFPV/Tune/Logs%20and%20Analysis/TUNING_NOTES.md).
 
 ## ELRS Joystick (wireless sim dongles)
 
@@ -102,7 +102,7 @@ git clone https://github.com/BlindingBright/Drones.git
 ```bash
 git clone --filter=blob:none --sparse https://github.com/BlindingBright/Drones.git
 cd Drones
-git sparse-checkout set "BlueJay3D"   # or "BetaFlight 3D Edition", "Lil Horny" or "elrs-joystick"
+git sparse-checkout set "BlueJay3D"   # or "BetaFlight 3D Edition", "Hekate 75mm from ZoeFPV x LadyFPV" or "elrs-joystick"
 ```
 
 **Single files:** open the file on GitHub and click the download (↓) button at the top right of the file view.
@@ -112,7 +112,7 @@ The project is also updated regularly on
 
 ## License
 
-Lil Horny is released under
+Hekate 75mm from ZoeFPV x LadyFPV is released under
 **[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)**.
 You're free to print, build, change and share it **for non-commercial use**, as long as you give credit and share
-any changes under the same license. See `Lil Horny - Lisence Info Please Read.txt` for the full text.
+any changes under the same license. See `Hekate - Lisence Info Please Read.txt` for the full text.

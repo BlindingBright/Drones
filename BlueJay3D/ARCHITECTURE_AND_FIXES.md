@@ -135,7 +135,7 @@ In `dshot_tlm_create_packet` (`src/Modules/DShot.asm:233–291`):
 ### 4.1 AM32 (`v2.16–v2.21` + Alka's 2025–2026 3D/Demag/Polling Branches)
 Key mechanisms in `AM32/Src/main.c` and `AM32/Src/dshot.c` that make AM32 excel in 3D mode:
 1. **Separated Minimum Duty Cycle (`minimum_duty_cycle`, EEPROM byte 6) vs. Startup Power (`startup_power`, EEPROM byte 25)**:
-   - `minimum_duty_cycle` (0.5% increments; e.g. `6` = 3.0% on ZoeFPV's Lil Horny `esc1_config.bin`) sets the base duty cycle mapped to minimum throttle (`input == 47`, `Src/main.c:1218`: `duty_cycle_setpoint = map(input, 47, 2047, minimum_duty_cycle, 2000)`).
+   - `minimum_duty_cycle` (0.5% increments; e.g. `6` = 3.0% on ZoeFPV's Hekate `esc1_config.bin`) sets the base duty cycle mapped to minimum throttle (`input == 47`, `Src/main.c:1218`: `duty_cycle_setpoint = map(input, 47, 2047, minimum_duty_cycle, 2000)`).
    - `min_startup_duty = minimum_duty_cycle + eepromBuffer.startup_power` (`Src/main.c:651`) enforces an extra boost floor for the first `30 >> stall_protection` zero-crossings (`Src/main.c:1326–1329`) on **every** startup AND **every** 3D direction reversal (because `setInput()` resets `zero_crosses = 0` on every direction change at `Src/main.c:1110, 1123`!).
 2. **Velocity-Gated Direction Changeover (`reverse_speed_threshold`, `Src/main.c:806, 1108–1130`)**:
    - When `newinput` commands the opposite direction while `commutation_interval <= reverse_speed_threshold` or `duty_cycle >= 200`, AM32 clamps `newinput = 0` (`duty_cycle_setpoint = 0`), actively braking the rotor via complementary synchronous rectification (`comp_pwm = 1`, modulated by `driving_brake_strength` dead-time control at `Src/main.c:698–706`).

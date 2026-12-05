@@ -61,7 +61,7 @@ EEPROM_FIELDS = {
 
 PRESETS = {
     "whoop_1s_2s": {
-        "name": "1S/2S 3D Whoop (Lil Horny / 0802-1002 High-KV)",
+        "name": "1S/2S 3D Whoop (Hekate / 0802-1002 High-KV)",
         "description": "Calibrated from ZoeFPV 3D Whoop hardware dump & BetaFlight 3D Edition. Crisp zero-crossings, 8k eRPM fast flip handover, zero low-throttle dropouts.",
         "settings": {
             "direction": 3,

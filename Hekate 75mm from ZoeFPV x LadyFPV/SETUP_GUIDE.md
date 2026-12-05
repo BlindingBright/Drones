@@ -1,6 +1,6 @@
-# Lil Horny — Setup Guide
+# Hekate 75mm from ZoeFPV x LadyFPV — Setup Guide
 
-A step-by-step guide to building and setting up the Lil Horny 3D whoop. Follow it in order and tick
+A step-by-step guide to building and setting up the Hekate 3D whoop. Follow it in order and tick
 things off as you go.
 
 > **What's a 3D whoop?** The motors can spin both ways, so the quad flies upright *and* upside down,
@@ -36,7 +36,7 @@ See it fly: <https://www.youtube.com/watch?v=3YmYATX25bI>
 |---|---|
 | `Frame Files/stl/` and `Frame Files/*.obj` | Things to 3D print |
 | `Tune/esc1_config.bin` … `esc4_config.bin` | ESC settings |
-| `Tune/Lil Horny 3D Master Tune.txt` | Betaflight settings |
+| `Tune/Hekate 3D Master Tune.txt` | Betaflight settings |
 
 ---
 
@@ -113,11 +113,11 @@ Then:
 
 ## 5. Set up Betaflight
 
-> **Want the 3D improvements? Use BetaFlight 3D Edition (Betaflight 2026.6.2 based) instead:** flash the [Lucid AIO firmware](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) and paste the **[31 mm whoop preset](../BetaFlight%203D%20Edition/tunes/LilHorny_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** instead of the master tune below. It is this same tune translated to 2026.6 (flown on 2026.6: felt good, logs to follow; hover-test first on your own build). Details: [PRESETS.md](../BetaFlight%203D%20Edition/PRESETS.md).
+> **Want the 3D improvements? Use BetaFlight 3D Edition (Betaflight 2026.6.2 based) instead:** flash the [Lucid AIO firmware](https://github.com/BlindingBright/betaflight/releases/download/v0.3.3-3d-test/BetaFlight3DEdition_v0.3.3-test_TBS_LUCID_AIO.hex) and paste the **[31 mm whoop preset](../BetaFlight%203D%20Edition/tunes/Hekate75_31mm_whoop_tune_preset_BF3D_v0.3.3.txt)** instead of the master tune below. It is this same tune translated to 2026.6 (flown on 2026.6: felt good, logs to follow; hover-test first on your own build). Details: [PRESETS.md](../BetaFlight%203D%20Edition/PRESETS.md).
 
 1. Make sure the Lucid is running **Betaflight 4.5.1**.
 2. Open the **CLI** tab.
-3. Open `Tune/Lil Horny 3D Master Tune.txt`, copy **everything**, paste it into the CLI and press Enter.
+3. Open `Tune/Hekate 3D Master Tune.txt`, copy **everything**, paste it into the CLI and press Enter.
    It saves and reboots on its own.
 4. Set up your receiver and modes like you would on any quad.
 
@@ -161,5 +161,5 @@ Want the full story of how this tune was made? Read
 
 ---
 
-Lil Horny is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en).
+Hekate 75mm from ZoeFPV x LadyFPV is released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en).
 The frame is based on the Fractal 65 by Fractal Engineering.

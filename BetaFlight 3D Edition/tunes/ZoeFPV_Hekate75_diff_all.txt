@@ -1,11 +1,15 @@
-# ==============================================================================
-# Lil Horny: COMPLETE CLI for BetaFlight 3D Edition v0.3.3-test (Betaflight 2026.6.2 base), target TBS_LUCID_AIO
-# Lil Horny's flown tune (BF3D v0.3.1 on 4.5), translated to 2026.6: every 4.5 value compared with the 2026.6 defaults; D and D-max
-# renamed (2026.6: d = base, d_max = boosted max); dshot_idle_value -> motor_idle. Hardware lines and rates checked against the
-# quad's live config on 2026-11-09. Audit vs 2026.6 (2026-11-09): restored baro_hardware = NONE; 3d_deadband_low/high/neutral kept at the pilot's
-# 1496 / 1504 / 1500. D / D-max, feedforward and I-term values checked against the 2026.6 code: same behaviour as 4.5.
-# Dynamic idle: dyn_idle_min_rpm 50, max increase 100 (the flown whoop values) + 3d_dyn_idle ON.
-# ==============================================================================
+# ZoeFPV "Hekate" 3D whoop: full `diff all` (reference copy)
+# TBS Lucid AIO 1-2S, 0802 16000kv, Gemfan 31 mm 3D props, 2S. Tune as flown in Pass 30/31 (2026-10).
+# Reconstructed from the flight controller's own blackbox readback (Pass 31 header) on top of the last saved diff.
+# This contains settings specific to MY build (board alignment for a flipped/rotated FC, motor remap,
+# props-out, receiver/VTX ports, mode switches, accelerometer calibration, mcu_id).
+# DON'T paste this whole file on your quad. Use 3D_Edition_starter_tune_TBS_LUCID_AIO.txt instead.
+# 
+# diff all
+
+# version
+# Betaflight / AT32F435M (A435) 4.5.1 Dec  4 2024 / 09:48:50 (77d01ba3b) MSP API: 1.46
+# config rev: 283a21f
 
 # start the command batch
 batch start
@@ -14,25 +18,37 @@ batch start
 defaults nosave
 
 board_name TBS_LUCID_AIO
+manufacturer_id TEBS
+mcu_id 60b47d505c3300000dc0071b
+signature 
 
+# resources
 resource MOTOR 1 A09
 resource MOTOR 2 A08
 resource MOTOR 3 A03
 resource MOTOR 4 A10
 
+# feature
 feature 3D
 
-serial UART1 64 115200 57600 0 115200
-serial UART3 131073 115200 57600 0 115200
-serial UART5 0 115200 57600 0 115200
+# serial
+serial 0 64 115200 57600 0 115200
+serial 2 131073 115200 57600 0 115200
+serial 4 0 115200 57600 0 115200
 
+# aux
 aux 0 0 0 1675 2100 0 0
 aux 1 29 1 900 1700 0 0
 
 # master
+set dyn_notch_count = 1
+set dyn_notch_q = 500
 set gyro_lpf1_dyn_min_hz = 300
 set gyro_lpf1_dyn_max_hz = 600
+set acc_calibration = -9,81,-4149,1
 set baro_hardware = NONE
+set dshot_idle_value = 150
+set dshot_bidir = ON
 set motor_poles = 12
 set align_board_pitch = 180
 set align_board_yaw = 45
@@ -44,22 +60,6 @@ set 3d_deadband_throttle = 3
 set deadband = 3
 set yaw_deadband = 3
 set simplified_gyro_filter = OFF
-set debug_mode = 3D_ITERM
-set dyn_notch_count = 1
-set dyn_notch_q = 500
-set motor_idle = 150
-set dshot_bidir = ON
-set blackbox_sample_rate = 1/8
-set blackbox_disable_acc = ON
-set blackbox_disable_rssi = ON
-set motor_pwm_protocol = DSHOT600
-set 3d_iterm_mode = PER_DIRECTION
-set 3d_iterm_axes = ALL
-set 3d_iterm_release = RPM
-set 3d_iterm_load = FLIP
-set 3d_anti_gravity = GATED
-set 3d_ag_approach_pct = 15
-set 3d_dyn_idle = ON
 
 profile 0
 
@@ -67,57 +67,29 @@ profile 0
 set dterm_lpf1_dyn_min_hz = 90
 set dterm_lpf1_dyn_max_hz = 180
 set dterm_lpf2_static_hz = 180
-set iterm_windup = 85
+set p_roll = 54
 set p_pitch = 53
 set i_pitch = 95
+set d_pitch = 55
 set f_pitch = 110
-set p_roll = 54
 set i_roll = 88
+set d_roll = 53
 set f_roll = 132
 set p_yaw = 50
 set i_yaw = 95
-set d_max_gain = 37
-set d_max_advance = 7
+set d_min_roll = 46
+set d_min_pitch = 50
 set thrust_linear = 10
-set feedforward_averaging = OFF
-set feedforward_smooth_factor = 25
 set simplified_pids_mode = OFF
 set simplified_dterm_filter = OFF
 set tpa_rate = 35
 set tpa_breakpoint = 1550
-set d_roll = 46
-set d_max_roll = 53
-set d_pitch = 50
-set d_max_pitch = 55
-set dyn_idle_min_rpm = 50
-set dyn_idle_max_increase = 100
 
 profile 1
 
-# profile 1
-set iterm_windup = 85
-set d_max_gain = 37
-set d_max_advance = 7
-set feedforward_averaging = OFF
-set feedforward_smooth_factor = 25
-
 profile 2
 
-# profile 2
-set iterm_windup = 85
-set d_max_gain = 37
-set d_max_advance = 7
-set feedforward_averaging = OFF
-set feedforward_smooth_factor = 25
-
 profile 3
-
-# profile 3
-set iterm_windup = 85
-set d_max_gain = 37
-set d_max_advance = 7
-set feedforward_averaging = OFF
-set feedforward_smooth_factor = 25
 
 # restore original profile selection
 profile 0
@@ -185,3 +157,4 @@ rateprofile 0
 
 # save configuration
 save
+# 

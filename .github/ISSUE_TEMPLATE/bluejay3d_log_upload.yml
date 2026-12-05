@@ -47,7 +47,7 @@ body:
     id: quad_details
     attributes:
       label: "Drone & FC details: AIO/ESC board name, frame, weight, motors (size + kv), props, battery, FC firmware"
-      placeholder: "e.g. CrazyBee F4 SX1280, 65mm 2S whoop, 0802 16000kv, Gemfan 123D, BetaFlight 3D Edition v0.3.1"
+      placeholder: "e.g. CrazyBee F4 SX1280, 75mm 2S whoop, 0802 16000kv, Gemfan 123D, BetaFlight 3D Edition v0.3.1"
     validations:
       required: true
   - type: textarea

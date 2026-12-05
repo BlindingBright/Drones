@@ -112,7 +112,7 @@ save
 This is exactly stock Betaflight behaviour, plus logging. BF3D's defaults are the new 3D handling, so Block A is how you get
 stock: it sets every 3D Edition setting explicitly, whatever you flashed or flew before. Your PIDs, rates, receiver, OSD and other 3D settings (deadband etc.) are not touched.
 
-**TBS Lucid AIO built like Lil Horny** (2S, 0802, 31 mm 3D props)? Paste the [starter tune](tunes/3D_Edition_starter_tune_TBS_LUCID_AIO.txt)
+**TBS Lucid AIO built like Hekate** (2S, 0802, 31 mm 3D props)? Paste the [starter tune](tunes/3D_Edition_starter_tune_TBS_LUCID_AIO.txt)
 instead; it already contains Block A. **CrazyBee F4 SX1280?** Use [its settings file](tunes/3D_Edition_settings_CRAZYBEEF4SX1280.txt) (also contains Block A).
 
 - [ ] Reconnect, type `get 3d_` and check: `3d_iterm_mode = RESET`, `3d_iterm_release = TIME`, `3d_iterm_reset_ms = 250`, `3d_anti_gravity = STOCK`, `3d_dyn_idle = OFF`.
@@ -205,7 +205,7 @@ Then you're done. If you want to go back to your own setup: **flash official Bet
 |---|---|
 | `version` doesn't show `(fb947bea1)` | The flash didn't take, or it's an older 3D Edition file. Flash again (step 4). |
 | `get 3d_` says a setting doesn't exist | You're on stock Betaflight or an older 3D Edition build. Flash the v0.3.3 file. |
-| Blackbox stops before the pack ends | Erase before every pack. Still full? `set blackbox_sample_rate = 1/8` (fits a full whoop pack on 8 MB flash; this is what Lil Horny uses). |
+| Blackbox stops before the pack ends | Erase before every pack. Still full? `set blackbox_sample_rate = 1/8` (fits a full whoop pack on 8 MB flash; this is what Hekate uses). |
 | A motor stalls, stutters or stops after a reversal | Disarm. Check ESC settings, solder joints, props. Mention it in the [form](https://forms.gle/Vfq3c2W7Lp5FE36t5). |
 | The quad drifts or wobbles after flips | That's what we're measuring. Keep flying the routine and describe it. |
 | Motors spin up when you save or disconnect | The battery is still plugged in. Unplug it first, every time. |

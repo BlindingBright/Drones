@@ -1,5 +1,5 @@
 # BetaFlight 3D Edition v0.3.1-test (Betaflight 4.5 base) ONLY: starter tune for the TBS Lucid AIO (1-2S)
-# Tuned on ZoeFPV's "Lil Horny": 2S, 0802 16000kv motors, Gemfan 31 mm 3D props, ~30 g.
+# Tuned on ZoeFPV's "Hekate": 2S, 0802 16000kv motors, Gemfan 31 mm 3D props, ~30 g.
 # Other motors/props/frames: it should fly, but expect to adjust PIDs.
 #
 # HOW TO USE: Betaflight Configurator > CLI tab > paste everything below > press Enter.
