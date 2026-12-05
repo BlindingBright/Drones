@@ -1,0 +1,19 @@
+#version
+
+# status
+MCU G474 Clock=168MHz (PLLR-HSI), Vref=3.30V, Core temp=36degC
+Stack size: 2048, Stack address: 0x2001fff0
+Configuration: CONFIGURED, size: 4082, max available: 8192
+Devices detected: SPI:1, I2C:1
+Gyros detected: gyro 1 locked dma
+GYRO=ICM42688P, ACC=ICM42688P, BARO=DPS310
+OSD: MAX7456 (30 x 13)
+System Uptime: 918 seconds
+CPU:50%, cycle time: 126, GYRO rate: 7936, RX rate: 15, System rate: 9
+Voltage: 5 * 0.01V (0S battery - NOT PRESENT)
+I2C Errors: 1
+FLASH: JEDEC ID=0x00ef4018 16M
+GPS: NOT ENABLED
+Arming disable flags: RXLOSS CLI
+
+# 

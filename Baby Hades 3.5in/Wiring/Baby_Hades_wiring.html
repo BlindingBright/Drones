@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Hades Wiring</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#eef1f4; --fg:#16202b; --muted:#566373; --line:#d3dae2; --panel:#ffffff; --mat:#dfe6ec;
+  --pcb:#1b1f24; --pcb-edge:#3a414a; --pad:#d9a441; --pad-fg:#1b1f24; --silk:#e8edf2;
+  --accent:#0f6fb8; --casing:#0d1217;
+  --c5v:#e5484d; --c10v:#ff8a3d; --cgnd:#23272c; --ctx:#f2c230; --crx:#2f8cf0; --csig:#22b07d; --cbat:#c62828;
+  --warn-bg:#fff4dc; --warn-fg:#6b4a00;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1116; --fg:#e4e9ee; --muted:#93a0ad; --line:#26313c; --panel:#121a22; --mat:#131c25;
+  --pcb:#090c0f; --pcb-edge:#4a545f; --accent:#5fb1f2; --casing:#05080b; --cgnd:#5b636c;
+  --warn-bg:#2b2310; --warn-fg:#f1d38a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1116; --fg:#e4e9ee; --muted:#93a0ad; --line:#26313c; --panel:#121a22; --mat:#131c25;
+  --pcb:#090c0f; --pcb-edge:#4a545f; --accent:#5fb1f2; --casing:#05080b; --cgnd:#5b636c;
+  --warn-bg:#2b2310; --warn-fg:#f1d38a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 16px 56px;display:grid;gap:26px}
+.wrap>*,.grid2>*{min-width:0}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:4px 0 6px;font-weight:700}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:26px;height:6px;border-radius:3px;display:inline-block;box-shadow:0 0 0 1.5px var(--casing)}
+.canvas{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--mat)}
+svg.diagram{display:block;width:100%;min-width:820px;height:auto}
+svg text{font-family:var(--f-mono);font-weight:600}
+.pcb{fill:var(--pcb);stroke:var(--pcb-edge);stroke-width:2}
+.pad{fill:var(--pad)} .padt{fill:var(--pad-fg);font-size:10px}
+.silk{fill:var(--silk);font-size:12px}
+.lbl{fill:var(--fg);font-size:13px}
+.sub{fill:var(--muted);font-size:11px;font-weight:500}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.wire{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.case{fill:none;stroke:var(--casing);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px var(--casing);vertical-align:-1px}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:12px 14px;font-size:14px}
+ul{margin:0 0 10px;padding-left:20px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Odyssey Aerial · 3.5" · BetaFlight 3D Edition v0.3.3</div>
+  <h1>Baby Hades wiring</h1>
+  <p class="muted">Airbot Fenix G4 AIO (target <code>AIRBOTG4AIO</code>, STM32G474, 4×35A AM32), DJI O3 on the DJI plug, Radiomaster RP3 (ELRS 500 Hz) on UART4, 1408 3700kv motors, 4S. Board drawn top-side up, same orientation as Airbot's pinout (USB-C on the left).</p>
+  <div class="legend">
+    <span><i style="background:var(--cbat)"></i>Battery +</span>
+    <span><i style="background:var(--c10v)"></i>10 V</span>
+    <span><i style="background:var(--c5v)"></i>5 V</span>
+    <span><i style="background:var(--cgnd)"></i>GND</span>
+    <span><i style="background:var(--ctx)"></i>FC TX → device RX</span>
+    <span><i style="background:var(--crx)"></i>device TX → FC RX</span>
+    <span><i style="background:var(--csig)"></i>motor phase</span>
+  </div>
+</header>
+
+<div class="canvas">
+<svg class="diagram" viewBox="0 0 1160 710" role="img" aria-label="Wiring diagram: RP3 receiver on UART4 pads, DJI O3 on the 6-pin DJI connector, battery and motors on the Airbot Fenix G4 AIO">
+  <!-- ===== TOP VIEW ===== -->
+  <text x="40" y="40" class="lbl">TOP</text>
+  <rect class="pcb" x="160" y="90" width="300" height="300" rx="34"/>
+  <circle cx="198" cy="128" r="11" fill="var(--mat)"/><circle cx="422" cy="128" r="11" fill="var(--mat)"/>
+  <circle cx="198" cy="352" r="11" fill="var(--mat)"/><circle cx="422" cy="352" r="11" fill="var(--mat)"/>
+  <!-- USB-C -->
+  <rect x="146" y="150" width="26" height="62" rx="6" fill="#9aa3ad"/><text x="186" y="186" class="silk" font-size="10">USB-C</text>
+  <!-- motor pads -->
+  <g><rect class="pad" x="222" y="92" width="18" height="22"/><rect class="pad" x="246" y="92" width="18" height="22"/><rect class="pad" x="270" y="92" width="18" height="22"/><text x="255" y="130" class="silk" text-anchor="middle">M4</text></g>
+  <g><rect class="pad" x="436" y="160" width="22" height="18"/><rect class="pad" x="436" y="184" width="22" height="18"/><rect class="pad" x="436" y="208" width="22" height="18"/><text x="420" y="196" class="silk" text-anchor="end">M2</text></g>
+  <g><rect class="pad" x="162" y="236" width="22" height="18"/><rect class="pad" x="162" y="260" width="22" height="18"/><rect class="pad" x="162" y="284" width="22" height="18"/><text x="196" y="273" class="silk">M3</text></g>
+  <g><rect class="pad" x="330" y="366" width="18" height="22"/><rect class="pad" x="354" y="366" width="18" height="22"/><rect class="pad" x="378" y="366" width="18" height="22"/><text x="363" y="358" class="silk" text-anchor="middle">M1</text></g>
+  <!-- battery pads -->
+  <rect class="pad" x="210" y="362" width="32" height="26"/><text x="226" y="380" class="padt" text-anchor="middle">B+</text>
+  <rect class="pad" x="252" y="362" width="32" height="26"/><text x="268" y="380" class="padt" text-anchor="middle">B−</text>
+  <!-- DJI / VTX pads (top edge, right) -->
+  <g font-size="8">
+    <rect class="pad" x="304" y="94" width="20" height="14"/><text x="314" y="104" class="padt" font-size="8" text-anchor="middle">GND</text>
+    <rect class="pad" x="327" y="94" width="20" height="14"/><text x="337" y="104" class="padt" font-size="8" text-anchor="middle">10V</text>
+    <rect class="pad" x="350" y="94" width="20" height="14"/><text x="360" y="104" class="padt" font-size="8" text-anchor="middle">VTX</text>
+    <rect class="pad" x="373" y="94" width="20" height="14"/><text x="383" y="104" class="padt" font-size="8" text-anchor="middle">TX1</text>
+    <rect class="pad" x="396" y="94" width="20" height="14"/><text x="406" y="104" class="padt" font-size="8" text-anchor="middle">RX1</text>
+    <rect class="pad" x="304" y="112" width="20" height="14"/><text x="314" y="122" class="padt" font-size="8" text-anchor="middle">GND</text>
+    <rect class="pad" x="327" y="112" width="20" height="14"/><text x="337" y="122" class="padt" font-size="8" text-anchor="middle">5V</text>
+    <rect class="pad" x="350" y="112" width="20" height="14"/><text x="360" y="122" class="padt" font-size="8" text-anchor="middle">CAM</text>
+    <rect class="pad" x="373" y="112" width="20" height="14"/><text x="383" y="122" class="padt" font-size="8" text-anchor="middle">CC</text>
+  </g>
+  <!-- right-side IO cluster: 3 columns -->
+  <g>
+    <rect class="pad" x="372" y="236" width="20" height="14"/><text x="382" y="246" class="padt" font-size="8" text-anchor="middle">RX2</text>
+    <rect class="pad" x="372" y="254" width="20" height="14"/><text x="382" y="264" class="padt" font-size="8" text-anchor="middle">BZ+</text>
+    <rect class="pad" x="372" y="272" width="20" height="14"/><text x="382" y="282" class="padt" font-size="8" text-anchor="middle">BZ−</text>
+    <rect class="pad" x="395" y="236" width="20" height="14"/><text x="405" y="246" class="padt" font-size="8" text-anchor="middle">TX2</text>
+    <rect class="pad" x="395" y="254" width="20" height="14"/><text x="405" y="264" class="padt" font-size="8" text-anchor="middle">LED</text>
+    <rect class="pad" x="395" y="272" width="20" height="14"/><text x="405" y="282" class="padt" font-size="8" text-anchor="middle">5V</text>
+    <rect class="pad" x="395" y="290" width="20" height="14"/><text x="405" y="300" class="padt" font-size="8" text-anchor="middle">GND</text>
+    <rect class="pad" x="418" y="236" width="20" height="14" stroke="var(--accent)" stroke-width="2"/><text x="428" y="246" class="padt" font-size="8" text-anchor="middle">TX4</text>
+    <rect class="pad" x="418" y="254" width="20" height="14" stroke="var(--accent)" stroke-width="2"/><text x="428" y="264" class="padt" font-size="8" text-anchor="middle">RX4</text>
+    <rect class="pad" x="418" y="272" width="20" height="14" stroke="var(--accent)" stroke-width="2"/><text x="428" y="282" class="padt" font-size="8" text-anchor="middle">5V</text>
+    <rect class="pad" x="418" y="290" width="20" height="14" stroke="var(--accent)" stroke-width="2"/><text x="428" y="300" class="padt" font-size="8" text-anchor="middle">GND</text>
+  </g>
+  <text x="310" y="215" class="silk" text-anchor="middle" font-size="11" fill-opacity=".7">Airbot Fenix G4</text>
+
+  <!-- RP3 receiver -->
+  <rect class="box" x="560" y="210" width="170" height="112" rx="10"/>
+  <text x="645" y="234" class="lbl" text-anchor="middle">Radiomaster RP3</text>
+  <text x="645" y="250" class="sub" text-anchor="middle">ELRS 2.4 GHz · 500 Hz · CRSF</text>
+  <g class="sub"><text x="572" y="272">RX</text><text x="572" y="288">TX</text><text x="572" y="304">5V</text><text x="572" y="318">GND</text></g>
+  <!-- RP3 wires -->
+  <path class="case" d="M438 243 C 490 243, 500 268, 568 268"/><path class="wire" stroke="var(--ctx)" d="M438 243 C 490 243, 500 268, 568 268"/>
+  <path class="case" d="M438 261 C 500 261, 510 284, 568 284"/><path class="wire" stroke="var(--crx)" d="M438 261 C 500 261, 510 284, 568 284"/>
+  <path class="case" d="M438 279 C 505 279, 515 300, 568 300"/><path class="wire" stroke="var(--c5v)" d="M438 279 C 505 279, 515 300, 568 300"/>
+  <path class="case" d="M438 297 C 505 297, 520 314, 568 314"/><path class="wire" stroke="var(--cgnd)" d="M438 297 C 505 297, 520 314, 568 314"/>
+  <text x="500" y="226" class="sub" text-anchor="middle">UART4 pads</text>
+
+  <!-- battery lead -->
+  <path class="case" d="M226 388 L226 450"/><path class="wire" stroke="var(--cbat)" d="M226 388 L226 450"/>
+  <path class="case" d="M268 388 L268 450"/><path class="wire" stroke="var(--cgnd)" d="M268 388 L268 450"/>
+  <rect class="box" x="200" y="450" width="94" height="40" rx="8"/><text x="247" y="468" class="lbl" text-anchor="middle">XT30</text><text x="247" y="483" class="sub" text-anchor="middle">4S · low-ESR cap</text>
+
+  <!-- motors -->
+  <g>
+    <circle cx="255" cy="40" r="20" class="box"/><text x="255" y="45" class="lbl" text-anchor="middle">M4</text>
+    <path class="case" d="M255 92 L255 60"/><path class="wire" stroke="var(--csig)" d="M255 92 L255 60"/>
+    <circle cx="520" cy="160" r="20" class="box"/><text x="520" y="165" class="lbl" text-anchor="middle">M2</text>
+    <path class="case" d="M458 193 L500 170"/><path class="wire" stroke="var(--csig)" d="M458 193 L500 170"/>
+    <circle cx="90" cy="270" r="20" class="box"/><text x="90" y="275" class="lbl" text-anchor="middle">M3</text>
+    <path class="case" d="M162 270 L110 270"/><path class="wire" stroke="var(--csig)" d="M162 270 L110 270"/>
+    <circle cx="430" cy="450" r="20" class="box"/><text x="430" y="455" class="lbl" text-anchor="middle">M1</text>
+    <path class="case" d="M363 388 L416 436"/><path class="wire" stroke="var(--csig)" d="M363 388 L416 436"/>
+  </g>
+  <text x="90" y="310" class="sub" text-anchor="middle">1408 3700kv</text>
+  <text x="430" y="490" class="sub" text-anchor="middle">3 phase wires each, any order</text>
+
+  <!-- ===== BOTTOM VIEW ===== -->
+  <text x="860" y="40" class="lbl" text-anchor="middle">BOTTOM (connector layout per VitroidFPV photo)</text>
+  <rect class="pcb" x="760" y="90" width="200" height="200" rx="26"/>
+  <circle cx="786" cy="116" r="8" fill="var(--mat)"/><circle cx="934" cy="116" r="8" fill="var(--mat)"/>
+  <circle cx="786" cy="264" r="8" fill="var(--mat)"/><circle cx="934" cy="264" r="8" fill="var(--mat)"/>
+  <!-- DJI 6-pin JST-SH on bottom edge -->
+  <rect x="826" y="264" width="96" height="22" rx="3" fill="#f1efe6" stroke="#9aa3ad"/>
+  <g font-size="9" class="padt">
+    <text x="834" y="279" font-size="9">10V</text><text x="851" y="279" font-size="9">G</text><text x="864" y="279" font-size="9">T1</text><text x="879" y="279" font-size="9">R1</text><text x="895" y="279" font-size="9">G</text><text x="906" y="279" font-size="9">T2</text>
+  </g>
+  <text x="874" y="254" class="silk" text-anchor="middle" font-size="10">DJI 6-pin</text>
+  <!-- USB/GPS 8-pin on left side -->
+  <rect x="762" y="140" width="20" height="90" rx="3" fill="#f1efe6" stroke="#9aa3ad"/>
+  <text x="796" y="190" class="silk" font-size="10">USB/GPS</text>
+  <text x="870" y="214" class="silk" text-anchor="middle" font-size="10" fill-opacity=".8">"Enable onboard LED"</text>
+  <text x="870" y="228" class="silk" text-anchor="middle" font-size="10" fill-opacity=".8">bridge pad (top-right corner)</text>
+  <rect class="pad" x="930" y="128" width="12" height="12"/>
+
+  <!-- O3 -->
+  <rect class="box" x="760" y="390" width="230" height="122" rx="10"/>
+  <text x="875" y="414" class="lbl" text-anchor="middle">DJI O3 Air Unit</text>
+  <text x="875" y="430" class="sub" text-anchor="middle">3-in-1 cable, plug straight in</text>
+  <g class="sub">
+    <text x="772" y="452">10V → O3 power</text>
+    <text x="772" y="468">GND / GND</text>
+    <text x="772" y="484">T1 → O3 RX · R1 ← O3 TX  (UART1, MSP DisplayPort)</text>
+    <text x="772" y="500">T2 ← O3 "SBUS" pin, unused (UART2 off)</text>
+  </g>
+  <path class="case" d="M840 286 C 840 340, 830 350, 830 390"/><path class="wire" stroke="var(--c10v)" d="M840 286 C 840 340, 830 350, 830 390"/>
+  <path class="case" d="M854 286 C 854 340, 850 350, 850 390"/><path class="wire" stroke="var(--cgnd)" d="M854 286 C 854 340, 850 350, 850 390"/>
+  <path class="case" d="M869 286 C 869 340, 870 350, 870 390"/><path class="wire" stroke="var(--ctx)" d="M869 286 C 869 340, 870 350, 870 390"/>
+  <path class="case" d="M884 286 C 884 340, 890 350, 890 390"/><path class="wire" stroke="var(--crx)" d="M884 286 C 884 340, 890 350, 890 390"/>
+  <path class="case" d="M899 286 C 899 340, 910 350, 910 390"/><path class="wire" stroke="var(--cgnd)" d="M899 286 C 899 340, 910 350, 910 390"/>
+  <path class="case" d="M912 286 C 912 340, 930 350, 930 390"/><path class="wire" stroke="#8b949e" stroke-dasharray="6 5" d="M912 286 C 912 340, 930 350, 930 390"/>
+
+  <text x="40" y="600" class="lbl">Not connected on this build:</text>
+  <text x="40" y="622" class="sub">UART2 pads (RX2/TX2) · BZ+/BZ− (no buzzer, DShot beacon works instead) · CAM/VTX/CC (analog only) · L-TX1/L-RX1 (LPUART, on the USB/GPS plug)</text>
+  <text x="40" y="650" class="lbl">Betaflight motor order</text>
+  <text x="40" y="672" class="sub">Kept the factory mapping: Motor 1 = A03, Motor 2 = A01, Motor 3 = A02, Motor 4 = A00 (the 2026.6 target swaps 1 and 4).</text>
+  <text x="40" y="690" class="sub">Board yaw −45°. Confirm on the bench, props off: each motor in the Motors tab spins the arm Betaflight's picture shows.</text>
+</svg>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Pad by pad</h2>
+    <table>
+      <tr><th>From</th><th>To (FC)</th><th>Betaflight</th></tr>
+      <tr><td><span class="dot" style="background:var(--crx)"></span>RP3 TX</td><td><code>RX4</code> (right cluster)</td><td rowspan="2">UART4 · Serial RX · CRSF</td></tr>
+      <tr><td><span class="dot" style="background:var(--ctx)"></span>RP3 RX</td><td><code>TX4</code></td></tr>
+      <tr><td><span class="dot" style="background:var(--c5v)"></span>RP3 5V</td><td><code>5V</code> (UART4 column)</td><td>5 V, 2.5 A BEC</td></tr>
+      <tr><td><span class="dot" style="background:var(--cgnd)"></span>RP3 GND</td><td><code>GND</code></td><td></td></tr>
+      <tr><td>O3 3-in-1 cable</td><td>DJI 6-pin JST-SH (bottom)</td><td>UART1 · MSP + VTX (MSP+DisplayPort)</td></tr>
+      <tr><td><span class="dot" style="background:var(--cbat)"></span>XT30 +</td><td><code>Batt+</code></td><td>4S, vbat_scale 110</td></tr>
+      <tr><td><span class="dot" style="background:var(--cgnd)"></span>XT30 −</td><td><code>Batt−</code></td><td>ibata_scale 179</td></tr>
+      <tr><td><span class="dot" style="background:var(--csig)"></span>Motors</td><td><code>M1</code>–<code>M4</code> (3 pads each)</td><td>DShot600, bidir, 14 poles</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>What's loaded on the FC</h2>
+    <ul>
+      <li>BetaFlight 3D Edition v0.3.3 (2026.6.2), <code>AIRBOTG4AIO</code>, built with LED strip on</li>
+      <li>Ports: UART1 = DJI O3 (MSP + DisplayPort, HD 53×20 OSD); UART4 = CRSF</li>
+      <li>Switches: AUX1 high = ARM · AUX2 low = 3D DISABLE (normal mode), AUX2 high = 3D · AUX3 high = BEEPER</li>
+      <li>Rates (Actual): Z' Magic · Z' Buttr · Z's OG · KittFPV (rate profiles 1–4)</li>
+      <li>3D on (1496/1500/1504, deadband 3), BF3D I-term memory, gated anti-gravity, dynamic idle 3500 rpm</li>
+      <li>3.5" starter tune "BabyHade", 4 kHz PID loop, RPM filter on, blackbox to 16 MB flash</li>
+    </ul>
+    <div class="warn"><b>Before plugging in a battery:</b> the ESCs aren't set for 3D yet. Set AM32 to bidirectional (and check the motor direction) before you arm in 3D. With props off, use a smoke stopper for the first power-up.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Sources</h2>
+  <p>Pad positions are from Airbot's official <a href="https://cdn.shopify.com/s/files/1/0741/5378/7685/files/AIRBOT_Fenix_G4_35amp_AM32_Aio_pinout.pdf?v=1692993975">Fenix G4 35A AM32 AIO pinout (PDF)</a> and VitroidFPV's <a href="https://vitroidfpv-sv.netlify.app/articles/reviews-airbot-fenix-g4-am32-aio">Fenix G4 review with wiring diagram</a>. Odyssey Aerial doesn't publish a Baby Hades diagram. The FC identified itself as <code>AIRBOTG4AIO</code> over USB.</p>
+</div>
+</div>
+</body>
+</html>

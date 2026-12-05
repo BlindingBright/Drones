@@ -1,0 +1,83 @@
+#
+
+# diff all
+
+# version
+# Betaflight / STM32G47X (SG47) 4.5.0 Jul 22 2023 / 11:20:39 (b396ab44f) MSP API: 1.46
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+board_name AIRBOTG4AIO
+manufacturer_id AIRB
+mcu_id 002e00475246500c20333536
+signature 
+
+# resources
+resource LED 1 A15
+resource CAMERA_CONTROL 1 B05
+
+# timer
+timer A02 AF2
+# pin A02: TIM5 CH3 (AF2)
+timer A02 NONE
+
+# dma
+dma pin A02 3
+# pin A02: DMA1 Channel 4 Request 74
+
+# feature
+feature LED_STRIP
+feature OSD
+
+# led
+led 0 0,0::C:1
+led 1 1,0::C:1
+led 2 2,0::C:1
+led 3 3,0::C:1
+led 4 4,0::C:1
+led 5 5,0::C:1
+led 6 6,0::C:1
+led 7 7,0::C:1
+led 8 8,0::C:1
+led 9 9,0::C:1
+led 10 10,0::C:1
+led 11 11,0::C:1
+led 12 12,0::C:1
+led 13 13,0::C:1
+led 14 14,0::C:1
+led 15 15,0::C:1
+
+# master
+set serialrx_halfduplex = ON
+set osd_canvas_width = 30
+set osd_canvas_height = 13
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save
+# 

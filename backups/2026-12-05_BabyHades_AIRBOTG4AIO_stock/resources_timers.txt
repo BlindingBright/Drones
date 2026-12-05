@@ -1,0 +1,120 @@
+#
+
+# resource
+resource BEEPER 1 B07
+resource MOTOR 1 A03
+resource MOTOR 2 A01
+resource MOTOR 3 A02
+resource MOTOR 4 A00
+resource LED_STRIP 1 B06
+resource SERIAL_TX 1 A09
+resource SERIAL_TX 2 B03
+resource SERIAL_TX 4 C10
+resource SERIAL_TX 11 B11
+resource SERIAL_RX 1 A10
+resource SERIAL_RX 2 B04
+resource SERIAL_RX 3 B09
+resource SERIAL_RX 4 C11
+resource SERIAL_RX 11 B10
+resource I2C_SCL 1 A13
+resource I2C_SDA 1 A14
+resource LED 1 A15
+resource LED 2 C15
+resource SPI_SCK 1 A05
+resource SPI_SCK 2 B13
+resource SPI_SDI 1 A06
+resource SPI_SDI 2 B14
+resource SPI_SDO 1 A07
+resource SPI_SDO 2 B15
+resource CAMERA_CONTROL 1 B05
+resource ADC_BATT 1 B02
+resource ADC_CURR 1 B01
+resource FLASH_CS 1 C06
+resource OSD_CS 1 A08
+resource GYRO_EXTI 1 C04
+resource GYRO_CS 1 B00
+
+# timer
+timer B06 AF5
+# pin B06: TIM8 CH1 (AF5)
+timer A02 AF1
+# pin A02: TIM2 CH3 (AF1)
+timer A01 AF1
+# pin A01: TIM2 CH2 (AF1)
+timer A02 AF2
+# pin A02: TIM5 CH3 (AF2)
+timer A03 AF2
+# pin A03: TIM5 CH4 (AF2)
+
+# dma show
+
+Currently active DMA:
+--------------------
+DMA1 Channel 1: DSHOT_BITBANG 1
+DMA1 Channel 2: FREE
+DMA1 Channel 3: FREE
+DMA1 Channel 4: FREE
+DMA1 Channel 5: FREE
+DMA1 Channel 6: FREE
+DMA1 Channel 7: SPI_SDI 1
+DMA1 Channel 8: SPI_SDO 1
+DMA2 Channel 1: SPI_SDI 2
+DMA2 Channel 2: SPI_SDO 2
+DMA2 Channel 3: ADC 1
+DMA2 Channel 4: ADC 2
+DMA2 Channel 5: LED_STRIP
+DMA2 Channel 6: FREE
+DMA2 Channel 7: FREE
+DMA2 Channel 8: FREE
+
+# serial
+serial 20 1 115200 57600 0 115200
+serial 0 0 115200 57600 0 115200
+serial 1 0 115200 57600 0 115200
+serial 2 0 115200 57600 0 115200
+serial 3 0 115200 57600 0 115200
+serial 40 0 115200 57600 0 115200
+
+# feature
+Enabled: RX_SERIAL LED_STRIP OSD AIRMODE  ANTI_GRAVITY 
+
+# aux
+aux 0 0 0 900 900 0 0
+aux 1 0 0 900 900 0 0
+aux 2 0 0 900 900 0 0
+aux 3 0 0 900 900 0 0
+aux 4 0 0 900 900 0 0
+aux 5 0 0 900 900 0 0
+aux 6 0 0 900 900 0 0
+aux 7 0 0 900 900 0 0
+aux 8 0 0 900 900 0 0
+aux 9 0 0 900 900 0 0
+aux 10 0 0 900 900 0 0
+aux 11 0 0 900 900 0 0
+aux 12 0 0 900 900 0 0
+aux 13 0 0 900 900 0 0
+aux 14 0 0 900 900 0 0
+aux 15 0 0 900 900 0 0
+aux 16 0 0 900 900 0 0
+aux 17 0 0 900 900 0 0
+aux 18 0 0 900 900 0 0
+aux 19 0 0 900 900 0 0
+
+# map
+map AETR1234
+
+# get rx_spi
+###ERROR IN get: INVALID NAME: rx_spi###
+
+# get serialrx
+serialrx_provider = SBUS
+Allowed values: NONE, SPEK2048, SBUS, SUMD, SUMH, XB-B, XB-B-RJ01, IBUS, JETIEXBUS, CRSF, SRXL, CUSTOM, FPORT, SRXL2, GHST, SPEK1024
+
+serialrx_inverted = OFF
+Allowed values: OFF, ON
+
+serialrx_halfduplex = ON
+Allowed values: OFF, ON
+Default value: OFF
+
+# 
