@@ -137,6 +137,10 @@ set p_yaw = 45
 set i_yaw = 85
 set d_yaw = 0
 set f_yaw = 110
+# D in 2025.12+/2026.6 is NOT the 4.5 model: d_<axis> is the resting (base) D and d_max_<axis> is the ceiling
+# (4.5 had d_min = base, d = max). Gain and advance are decoupled: d_max_gain boosts D from gyro motion (2026 default 0),
+# d_max_advance boosts it from stick motion (default 35). Written out so an old 4.5 value can't leak in.
+set d_max_gain = 0
 set d_max_advance = 35
 set dterm_lpf1_type = PT1
 set dterm_lpf1_static_hz = 0
